@@ -140,3 +140,53 @@
 .nex-terminal-text{display:inline-block;white-space:nowrap;overflow:hidden;border-right:.2em solid #48cfff;animation:nexTypeAndDelete 4s steps(11) infinite,nexBlinkCursor .5s step-end infinite alternate;margin-top:1.5em;text-shadow:0 0 12px #42cfff88}
 @keyframes nexTerminalAppear{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.nex-terminal-overlay{animation:none}.nex-terminal-text{animation:none;width:6.2em;border-right:0}}
+
+
+/* MacBook showcase refinement: cleaner proportions, realistic hinge and aluminium base */
+.s4{height:220vh!important;min-height:220vh!important;overflow:visible!important}
+.s4 .inner{position:sticky!important;top:76px!important;height:calc(100svh - 76px)!important;min-height:0!important;overflow:visible!important;transform:none!important;filter:none!important}
+.s4 .inner>.two{height:100%;min-height:0;grid-template-columns:minmax(230px,.68fr) minmax(0,1.32fr);align-items:center;gap:2.4vw;overflow:visible}
+.s4 .two>div:first-child{max-width:430px}
+.aceternity-macbook-real{width:100%;height:100%;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(7px,1.4vh,16px);padding:0 1.5vw;overflow:visible;perspective:1500px}
+.aceternity-real-title{position:relative;z-index:5;margin:0!important;font-size:clamp(19px,2vw,29px)!important;line-height:1.12!important;letter-spacing:-.045em!important;text-align:center}
+.aceternity-real-laptop{width:min(100%,620px)!important;display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 26px 26px #0008);transform-style:preserve-3d}
+.aceternity-real-lid{width:100%;height:auto!important;aspect-ratio:1.6/1;position:relative;perspective:1400px}
+.aceternity-real-back{inset:0!important;border-radius:16px 16px 7px 7px!important;background:linear-gradient(145deg,#536273 0%,#202c3b 24%,#0b111a 72%,#4c5968 100%)!important;border:1px solid #71869b!important;box-shadow:inset 0 0 0 2px #a8bbcf16,0 0 0 1px #05080d!important;transform:perspective(1200px) rotateX(-7deg)!important;transform-origin:bottom center}
+.aceternity-real-back:after{content:"";position:absolute;inset:8px;border-radius:10px;background:linear-gradient(135deg,#0b1524,#02060d);border:1px solid #8195aa35}
+.aceternity-logo{position:relative;z-index:2;width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:#081726;color:#48d9ff;font:700 22px/1 Arial;box-shadow:0 0 25px #36cfff25}
+.aceternity-real-screen{position:absolute!important;inset:7px 7px 6px!important;width:auto!important;height:auto!important;padding:6px!important;border-radius:11px!important;background:linear-gradient(145deg,#101923,#020509)!important;border:1px solid #93a6b855;box-shadow:inset 0 0 0 1px #ffffff18,0 0 0 1px #000;transform-origin:bottom center!important;transform-style:preserve-3d;will-change:transform;overflow:hidden}
+.aceternity-screen-bezel{width:100%;height:100%;overflow:hidden;border-radius:6px;background:#07101c;position:relative}
+.aceternity-screen-bezel img{width:100%;height:100%;display:block;object-fit:cover;object-position:top left}
+.aceternity-screen-shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(118deg,#ffffff16 0%,transparent 23%,transparent 72%,#8ddfff0c 100%)}
+.aceternity-real-base{position:relative!important;z-index:3!important;width:108%!important;height:clamp(105px,11.5vw,142px)!important;margin:-1px 0 0 -4%!important;padding:0 8%!important;border-radius:0 0 18px 18px!important;background:linear-gradient(180deg,#c0cad4 0%,#8998a8 9%,#465463 40%,#202b38 100%)!important;border:1px solid #aebdca!important;box-shadow:inset 0 1px 0 #f4fbff99,0 18px 30px #0007!important;overflow:hidden!important}
+.aceternity-real-topbar{height:7px!important;width:78%!important;margin:0 auto 5px!important;background:linear-gradient(90deg,#26313d,#080d14,#26313d)!important;border-radius:0 0 7px 7px!important}
+.aceternity-real-keyboard{height:clamp(52px,7vw,80px)!important;display:grid!important;grid-template-columns:6% 1fr 6%!important;gap:5px!important;padding-top:2px!important;align-items:start}
+.aceternity-speaker{height:100%!important;border-radius:3px;background:repeating-linear-gradient(0deg,#17212c 0 1px,#aebac5 1px 2px);opacity:.85}
+.aceternity-keys{display:flex;flex-direction:column;gap:3px;padding:3px 4px 4px;border-radius:5px;background:linear-gradient(180deg,#25313e,#111a25);border:1px solid #17212b;box-shadow:0 2px 3px #0006}
+.aceternity-function-row,.aceternity-key-row{display:flex;justify-content:center;gap:3px}
+.aceternity-keys span{height:clamp(7px,1vw,11px);min-width:0;flex:1;display:grid;place-items:center;border-radius:2px;background:linear-gradient(180deg,#394757,#1b2632);border:1px solid #66798b55;color:#d4e0ea;font:500 clamp(4px,.45vw,6px)/1 Arial;box-shadow:0 1px 1px #0008}
+.aceternity-function-row span{height:7px;font-size:4px}
+.aceternity-keys .space-key{flex:4}
+.aceternity-real-trackpad{height:clamp(22px,3vw,34px)!important;width:34%!important;margin:2px auto 0!important;border-radius:0 0 10px 10px!important;border:1px solid #273543!important;background:linear-gradient(145deg,#9aa9b8,#68798a)!important;box-shadow:inset 0 1px 3px #26354455!important}
+.aceternity-real-caption{margin-top:0!important;font-size:8px!important;letter-spacing:.16em!important}
+@media(max-width:900px){
+ .s4{height:190vh!important;min-height:190vh!important}
+ .s4 .inner{top:64px!important;height:calc(100svh - 64px)!important}
+ .s4 .inner>.two{grid-template-columns:1fr!important;gap:0!important}
+ .s4 .two>div:first-child{display:none!important}
+ .aceternity-macbook-real{padding:0 3vw!important;gap:12px}
+ .aceternity-real-laptop{width:min(94vw,620px)!important}
+ .aceternity-real-base{height:clamp(90px,16vw,125px)!important}
+}
+@media(max-width:520px){
+ .s4{height:170vh!important;min-height:170vh!important}
+ .aceternity-real-title{font-size:18px!important}
+ .aceternity-real-base{height:82px!important}
+ .aceternity-real-keyboard{height:48px!important}
+ .aceternity-real-trackpad{height:19px!important}
+ .aceternity-keys span{height:6px!important;font-size:3px!important}
+}
+
+/* Terminal transition: a clean, solid blank stage with only the loader visible */
+.nex-terminal-overlay{position:fixed!important;inset:0!important;z-index:9999!important;width:100vw!important;height:100dvh!important;left:0!important;top:0!important;transform:none!important;display:flex!important;align-items:center!important;justify-content:center!important;pointer-events:none!important;background:#05080d!important;background-image:none!important;backdrop-filter:none!important}
+.nex-terminal-loader{flex:0 0 auto;margin:0!important;background:linear-gradient(145deg,#1b2025,#11161b)!important;border-color:#34404a!important;box-shadow:0 14px 45px #0008,0 0 16px #48baff12!important}
