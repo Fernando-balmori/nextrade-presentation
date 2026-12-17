@@ -82,3 +82,15 @@
 .aceternity-real-caption i{height:1px;width:35px;background:#48baff}
 @media(max-width:900px){.s4{height:210vh;min-height:210vh}.s4 .inner{top:64px;height:calc(100svh - 64px)}.s4 .inner>.two{grid-template-columns:1fr;gap:0}.s4 .two>div:first-child{display:none}.aceternity-macbook-real{padding-top:8vh;transform:scale(.53);transform-origin:top center}.aceternity-real-title{margin-bottom:7vh}}
 @media(max-width:500px){.aceternity-macbook-real{transform:scale(.39);padding-top:10vh}.s4{height:205vh;min-height:205vh}}
+
+
+/* MacBook showcase stability fixes: preserve sticky scrolling and prevent clipping */
+.s4{overflow:visible!important;position:relative}
+.s4 .inner{transform:none!important;filter:none!important;backface-visibility:visible}
+.s4 .inner>.two{height:100%;min-height:0;overflow:visible}
+.s4 .aceternity-macbook-real{flex-shrink:0}
+@media(max-width:900px){
+  .s4{overflow:visible!important}
+  .s4 .inner{overflow:visible!important}
+  .s4 .inner>.two{height:100%;min-height:0}
+}
