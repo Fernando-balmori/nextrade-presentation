@@ -1,66 +1,41 @@
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 
-export function MacbookScroll({ title, badge, src, showGradient = false, className = "" }) {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start 95%", "end 5%"],
-  });
-  const rotate = useTransform(scrollYProgress, [0, 0.42, 0.78, 1], [-25, -12, -3, 0]);
-  const scale = useTransform(scrollYProgress, [0, 0.42, 0.78, 1], [0.76, 0.94, 1.02, 1.04]);
-  const lift = useTransform(scrollYProgress, [0, 0.42, 0.78, 1], [100, 25, -8, -18]);
-  const titleY = useTransform(scrollYProgress, [0, 0.45, 0.85, 1], [42, 0, -12, -24]);
-  const titleOpacity = useTransform(scrollYProgress, [0, 0.2, 0.72, 1], [0, 1, 1, 0.4]);
-
-  return (
-    <div ref={ref} className={`aceternity-macbook ${className}`}>
-      <motion.div className="macbook-title" style={{ y: titleY, opacity: titleOpacity }}
-        initial={{ opacity: 0, y: 38 }} whileInView={{ opacity: 1 }} viewport={{ once: false, amount: 0.25 }}
-        transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}>
-        {title || <span>Meet your markets.<br/>All in one view.</span>}
-      </motion.div>
-      <motion.div className="macbook-stage" style={{ rotateX: rotate, scale, y: lift }}
-        initial={{ opacity: 0, y: 115, scale: 0.72, rotateX: -32 }}
-        whileInView={{ opacity: 1 }} viewport={{ once: false, amount: 0.18 }}
-        transition={{ opacity: { duration: 0.9, ease: "easeOut" }, default: { duration: 1.15, ease: [0.16, 1, 0.3, 1] } }}>
-        <motion.div className="macbook-lid" initial={{ rotateX: -32, transformOrigin: "bottom" }}
-          whileInView={{ rotateX: -4 }} viewport={{ once: false, amount: 0.2 }}
-          transition={{ duration: 1.25, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}>
-          <motion.div className="macbook-screen-frame" initial={{ clipPath: "inset(100% 0 0 0)" }}
-            whileInView={{ clipPath: "inset(0% 0 0 0)" }} viewport={{ once: false, amount: 0.2 }}
-            transition={{ duration: 1.05, delay: 0.28, ease: [0.76, 0, 0.24, 1] }}>
-            <img src={src} alt="NexTrade market dashboard displayed on a laptop screen" />
-            <div className="macbook-screen-gloss" />
-          </motion.div>
-          <div className="macbook-camera" />
-        </motion.div>
-        <motion.div className="macbook-hinge" initial={{ opacity: 0, scaleX: 0.6 }}
-          whileInView={{ opacity: 1, scaleX: 1 }} viewport={{ once: false, amount: 0.2 }}
-          transition={{ duration: 0.65, delay: 0.38 }} />
-        <motion.div className="macbook-base" initial={{ opacity: 0, y: -24, scaleX: 0.9 }}
-          whileInView={{ opacity: 1, y: 0, scaleX: 1 }} viewport={{ once: false, amount: 0.2 }}
-          transition={{ duration: 0.8, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}>
-          <div className="macbook-speaker left" />
-          <div className="macbook-keyboard">
-            {Array.from({ length: 5 }, (_, row) => (
-              <div className="macbook-key-row" key={row}>
-                {Array.from({ length: row === 0 ? 13 : row === 4 ? 11 : 13 }, (_, key) => (
-                  <motion.span key={key} initial={{ opacity: 0, y: 5 }} whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: false, amount: 0.2 }} transition={{ duration: 0.28, delay: 0.48 + row * 0.045 + key * 0.012 }} />
-                ))}
-              </div>
-            ))}
-          </div>
-          <div className="macbook-speaker right" />
-          <div className="macbook-trackpad" />
-          {showGradient && <div className="macbook-gradient" />}
-          {badge && <div className="macbook-badge">{badge}</div>}
-        </motion.div>
-      </motion.div>
-      <div className="macbook-caption"><span>NEXTRADE / LIVE INTERFACE</span><i/><span>DESIGNED TO EXPLORE</span></div>
-    </div>
-  );
+const keyRows = ["1234567890-=", "QWERTYUIOP[]", "ASDFGHJKL;'","ZXCVBNM,./"];
+function Keyboard() {
+  return <div className="aceternity-keys">
+    <div className="aceternity-function-row">{Array.from({length:13},(_,i)=><span key={i}>{i===0?"esc":`F${i}`}</span>)}</div>
+    {keyRows.map(row=><div className="aceternity-key-row" key={row}>{row.split("").map((key,i)=><span key={i}>{key}</span>)}</div>)}
+    <div className="aceternity-key-row"><span>fn</span><span>⌃</span><span>⌥</span><span>⌘</span><span className="space-key"/><span>⌘</span><span>⌥</span><span>← ↑ ↓ →</span></div>
+  </div>;
 }
-
+export function MacbookScroll({src,showGradient=false,title,badge}) {
+  const ref=useRef(null);
+  const [isMobile,setIsMobile]=useState(false);
+  const {scrollYProgress}=useScroll({target:ref,offset:["start start","end start"]});
+  useEffect(()=>{const update=()=>setIsMobile(window.innerWidth<768);update();window.addEventListener("resize",update);return()=>window.removeEventListener("resize",update)},[]);
+  const scaleX=useTransform(scrollYProgress,[0,.3],[1.2,isMobile?1:1.5]);
+  const scaleY=useTransform(scrollYProgress,[0,.3],[.6,isMobile?1:1.5]);
+  const translate=useTransform(scrollYProgress,[0,1],[0,1500]);
+  const rotate=useTransform(scrollYProgress,[.1,.12,.3],[-28,-28,0]);
+  const textTransform=useTransform(scrollYProgress,[0,.3],[0,100]);
+  const textOpacity=useTransform(scrollYProgress,[0,.2],[1,0]);
+  return <div ref={ref} className="aceternity-macbook-real">
+    <motion.h2 className="aceternity-real-title" style={{y:textTransform,opacity:textOpacity}}>{title||<>This Macbook is built with Tailwindcss.<br/>No kidding.</>}</motion.h2>
+    <div className="aceternity-real-laptop">
+      <div className="aceternity-real-lid">
+        <div className="aceternity-real-back"><span className="aceternity-logo">N</span></div>
+        <motion.div className="aceternity-real-screen" style={{scaleX,scaleY,rotateX:rotate,y:translate}}>
+          <div className="aceternity-screen-bezel"><img src={src} alt="NexTrade dashboard on the MacBook display"/><div className="aceternity-screen-shine"/></div>
+        </motion.div>
+      </div>
+      <div className="aceternity-real-base"><div className="aceternity-real-topbar"/>
+        <div className="aceternity-real-keyboard"><div className="aceternity-speaker"/><Keyboard/><div className="aceternity-speaker"/></div>
+        <div className="aceternity-real-trackpad"/>
+        {showGradient&&<div className="aceternity-real-gradient"/>}{badge&&<div className="aceternity-real-badge">{badge}</div>}
+      </div>
+    </div>
+    <div className="aceternity-real-caption">NEXTRADE / MARKET OVERVIEW <i/> SCROLL TO EXPLORE</div>
+  </div>;
+}
 export default MacbookScroll;
