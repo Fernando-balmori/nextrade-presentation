@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 
 const keyRows = ["1234567890-=", "QWERTYUIOP[]", "ASDFGHJKL;'","ZXCVBNM,./"];
