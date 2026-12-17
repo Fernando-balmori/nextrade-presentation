@@ -130,7 +130,7 @@
  */
 @keyframes nexBlinkCursor{50%{border-right-color:transparent}}
 @keyframes nexTypeAndDelete{0%,10%{width:0}45%,55%{width:6.2em}90%,100%{width:0}}
-.nex-terminal-overlay{position:fixed;inset:0;z-index:120;display:grid;place-items:center;pointer-events:none;background:radial-gradient(ellipse at center,#071b31b8 0%,#030812d9 68%,#02050bdc 100%);backdrop-filter:blur(7px);animation:nexTerminalAppear .22s ease-out both}
+.nex-terminal-overlay{position:fixed;inset:0;z-index:120;display:grid;place-items:center;pointer-events:none;background:transparent;backdrop-filter:none;animation:nexTerminalAppear .22s ease-out both}
 .nex-terminal-loader{border:.1em solid #245276;background:linear-gradient(145deg,#101d2d,#07111e);color:#53d9ff;font-family:"Courier New",Courier,monospace;font-size:1em;padding:1.5em 1em;width:12em;box-shadow:0 0 0 1px #48baff20,0 12px 45px #0009,0 0 34px #168dce30;border-radius:6px;position:relative;overflow:hidden;box-sizing:border-box}
 .nex-terminal-header{position:absolute;top:0;left:0;right:0;height:1.5em;background:linear-gradient(90deg,#18334c,#10243a);border-top-left-radius:5px;border-top-right-radius:5px;padding:0 .4em;box-sizing:border-box;border-bottom:1px solid #2d5a7a}
 .nex-terminal-controls{float:right;display:flex;gap:.4em;align-items:center;height:100%}
