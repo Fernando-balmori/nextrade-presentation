@@ -20,7 +20,7 @@ export function MacbookScroll({src,showGradient=false,title,badge}) {
   const rotate=useTransform(scrollYProgress,[.1,.12,.3],[-28,-28,0]);
   const textTransform=useTransform(scrollYProgress,[0,.3],[0,100]);
   const textOpacity=useTransform(scrollYProgress,[0,.2],[1,0]);
-  return <div ref={ref} className="aceternity-macbook-real">
+  return <div className="aceternity-macbook-real">
     <motion.h2 className="aceternity-real-title" style={{y:textTransform,opacity:textOpacity}}>{title||<>This Macbook is built with Tailwindcss.<br/>No kidding.</>}</motion.h2>
     <div className="aceternity-real-laptop">
       <div className="aceternity-real-lid">
