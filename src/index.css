@@ -29,3 +29,15 @@
 @keyframes blueSweep{to{background-position:220% center}}
 @keyframes tagLine{from{transform:scaleX(0);transform-origin:left;opacity:.2}to{transform:scaleX(1);transform-origin:left;opacity:1}}
 @media(prefers-reduced-motion:reduce){.node,.netcore,.orb,.chartline,.close-orbit:before,.closing h2 b{animation:none!important}}
+
+
+/* High-visibility cinematic slide transition */
+.transition-wipe{position:fixed;inset:0;z-index:80;display:grid;place-items:center;visibility:hidden;pointer-events:none;clip-path:inset(0 100% 0 0);background:radial-gradient(ellipse at 70% 50%,#167bc8 0%,#0b3158 38%,#041126 78%);border-right:1px solid #8ce7ff;box-shadow:28px 0 100px #168bdb55}
+.transition-wipe:before,.transition-wipe:after{content:"";position:absolute;width:min(78vw,900px);aspect-ratio:1;border:1px solid #75d7ff55;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 90px #168bdb22,inset 0 0 90px #168bdb18}
+.transition-wipe:after{width:min(58vw,660px);border-style:dashed;animation:orbit 24s linear infinite}
+.transition-wipe>div{position:relative;z-index:2;width:min(1100px,84vw);display:flex;flex-direction:column;align-items:flex-start}
+.transition-wipe span{font:10px "DM Mono",monospace;letter-spacing:.24em;color:#9bdcff;margin-bottom:22px}
+.transition-wipe strong{font-size:clamp(44px,9vw,120px);line-height:.9;letter-spacing:-.075em;color:#f4faff;text-transform:uppercase}
+.transition-wipe i{display:block;width:min(240px,35vw);height:2px;margin-top:30px;background:linear-gradient(90deg,#48baff,transparent);box-shadow:0 0 20px #48baff}
+@media(max-width:700px){.transition-wipe>div{width:80vw}.transition-wipe strong{font-size:clamp(40px,11vw,72px)}}
+@media(prefers-reduced-motion:reduce){.transition-wipe{display:none!important}}
