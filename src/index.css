@@ -31,17 +31,6 @@
 @media(prefers-reduced-motion:reduce){.node,.netcore,.orb,.chartline,.close-orbit:before,.closing h2 b{animation:none!important}}
 
 
-/* High-visibility cinematic slide transition */
-.transition-wipe{position:fixed;inset:0;z-index:80;display:grid;place-items:center;visibility:hidden;pointer-events:none;clip-path:inset(0 100% 0 0);background:radial-gradient(ellipse at 70% 50%,#167bc8 0%,#0b3158 38%,#041126 78%);border-right:1px solid #8ce7ff;box-shadow:28px 0 100px #168bdb55}
-.transition-wipe:before,.transition-wipe:after{content:"";position:absolute;width:min(78vw,900px);aspect-ratio:1;border:1px solid #75d7ff55;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 90px #168bdb22,inset 0 0 90px #168bdb18}
-.transition-wipe:after{width:min(58vw,660px);border-style:dashed;animation:orbit 24s linear infinite}
-.transition-wipe>div{position:relative;z-index:2;width:min(1100px,84vw);display:flex;flex-direction:column;align-items:flex-start}
-.transition-wipe span{font:10px "DM Mono",monospace;letter-spacing:.24em;color:#9bdcff;margin-bottom:22px}
-.transition-wipe strong{font-size:clamp(44px,9vw,120px);line-height:.9;letter-spacing:-.075em;color:#f4faff;text-transform:uppercase}
-.transition-wipe i{display:block;width:min(240px,35vw);height:2px;margin-top:30px;background:linear-gradient(90deg,#48baff,transparent);box-shadow:0 0 20px #48baff}
-@media(max-width:700px){.transition-wipe>div{width:80vw}.transition-wipe strong{font-size:clamp(40px,11vw,72px)}}
-@media(prefers-reduced-motion:reduce){.transition-wipe{display:none!important}}
-
 /* Cobe interactive globe */
 .cobe-globe{z-index:4;display:grid;place-items:center;pointer-events:none}.cobe-globe canvas{width:100%;height:100%;max-width:100%;display:block;opacity:0;transition:opacity .7s ease;cursor:grab;pointer-events:auto;touch-action:pan-y;filter:drop-shadow(0 0 34px #168bdb38)}.cobe-globe canvas:active{cursor:grabbing}
 @media(prefers-reduced-motion:reduce){.cobe-globe canvas{transition:none}}
@@ -93,4 +82,43 @@
   .s4{overflow:visible!important}
   .s4 .inner{overflow:visible!important}
   .s4 .inner>.two{height:100%;min-height:0}
+}
+
+
+/* MacBook showcase: section owns the scroll range; the laptop stays in the sticky viewport */
+.s4{height:220vh!important;min-height:220vh!important;overflow:visible!important;position:relative}
+.s4 .inner{position:sticky!important;top:76px;height:calc(100svh - 76px)!important;min-height:0!important;overflow:visible!important;transform:none!important;filter:none!important;backface-visibility:visible}
+.s4 .inner>.two{height:100%;min-height:0;grid-template-columns:minmax(230px,.72fr) minmax(0,1.28fr);gap:2vw;align-items:center;overflow:visible}
+.s4 .two>div:first-child{position:relative;z-index:3}
+.aceternity-macbook-real{position:relative;width:100%;height:100%;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0;transform:none;perspective:1200px;overflow:visible}
+.aceternity-real-title{margin:0 0 8px;text-align:center;font-size:clamp(20px,2.1vw,30px);line-height:1.15;white-space:normal}
+.aceternity-real-laptop{width:min(100%,560px);flex:none;transform-style:preserve-3d}
+.aceternity-real-lid{height:auto;aspect-ratio:1.6/1;width:100%;position:relative;perspective:1000px}
+.aceternity-real-back{inset:0;border-radius:15px 15px 9px 9px}
+.aceternity-real-screen{position:absolute;inset:0;width:100%;height:100%;padding:7px;border-radius:15px;background:#03070d;transform-origin:bottom center;transform-style:preserve-3d;will-change:transform}
+.aceternity-screen-bezel{width:100%;height:100%;overflow:hidden;border-radius:8px}
+.aceternity-screen-bezel img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.aceternity-real-base{z-index:2;width:108%;height:clamp(110px,13vw,150px);margin:-1px 0 0 -4%;padding:0 8%;border-radius:0 0 18px 18px}
+.aceternity-real-keyboard{height:85px;grid-template-columns:7% 1fr 7%;gap:6px;padding-top:5px}
+.aceternity-speaker{height:75px}
+.aceternity-keys{gap:3px;padding:4px}
+.aceternity-keys span{height:12px;font-size:6px}
+.aceternity-function-row span{height:9px}
+.aceternity-real-trackpad{height:37px;width:36%;margin:2px auto 0}
+.aceternity-real-caption{margin-top:5px}
+@media(max-width:900px){
+ .s4{height:180vh!important;min-height:180vh!important}
+ .s4 .inner{top:64px;height:calc(100svh - 64px)!important}
+ .s4 .inner>.two{grid-template-columns:1fr;gap:0}
+ .s4 .two>div:first-child{display:none}
+ .aceternity-macbook-real{padding:0 4vw}
+ .aceternity-real-laptop{width:min(100%,540px)}
+}
+@media(max-width:500px){
+ .s4{height:160vh!important;min-height:160vh!important}
+ .aceternity-real-base{height:90px}
+ .aceternity-real-keyboard{height:58px}
+ .aceternity-speaker{height:53px}
+ .aceternity-keys span{height:8px;font-size:4px}
+ .aceternity-real-trackpad{height:24px;margin-top:0}
 }
