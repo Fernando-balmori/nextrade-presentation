@@ -49,9 +49,28 @@ h1 .blue,h2 .blue{ text-shadow:0 0 42px rgba(72,186,255,.17)}
 .motion-paused *, .motion-paused *:before,.motion-paused *:after{animation-play-state:paused!important;transition:none!important}
 @media(hover:none){body:before{display:none}}
 @media(prefers-reduced-motion:reduce){body:before{display:none}}
+
+/* CINEMATIC MOTION SYSTEM — layered animation, not decorative hover-only effects */
+#motion-field{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.72}
+.slide .inner{z-index:3}
+.slide .corner{pointer-events:none}
+.kinetic-char{display:inline-block;will-change:transform,opacity;transform-origin:50% 100%}
+.slide.is-visible .eyebrow:before{animation:eyebrowPulse 1.2s ease-out both}
+@keyframes eyebrowPulse{0%{width:0;filter:brightness(2)}100%{width:34px;filter:brightness(1)}}
+.slide.is-visible .network svg{animation:networkFloat 8s ease-in-out infinite alternate}
+@keyframes networkFloat{to{transform:translate3d(0,-8px,0) scale(1.015)}}
+.slide.is-visible .dashboard{animation:dashboardEnter 1.15s cubic-bezier(.16,1,.3,1) both}
+@keyframes dashboardEnter{from{opacity:0;transform:perspective(1200px) rotateY(-16deg) rotateX(8deg) translateY(36px)}to{opacity:1;transform:perspective(1200px) rotateY(-7deg) rotateX(3deg) translateY(0)}}
+.ripple-ring{position:fixed;z-index:30;width:12px;height:12px;border:1px solid rgba(115,218,255,.9);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);animation:rippleOut .85s cubic-bezier(.1,.7,.2,1) forwards}
+@keyframes rippleOut{to{width:150px;height:150px;opacity:0;border-width:0}}
+.slide.is-visible .ring{animation:orbitPulse 7s ease-in-out infinite}
+@keyframes orbitPulse{0%,100%{transform:scale(.94) rotate(0deg);opacity:.55}50%{transform:scale(1.05) rotate(12deg);opacity:1}}
+@media(prefers-reduced-motion:reduce){#motion-field{display:none}.kinetic-char{transform:none!important;opacity:1!important}}
+
 </style>
 </head>
 <body>
+<canvas id="motion-field" aria-hidden="true"></canvas>
 <header class="topbar"><a class="brand" href="#s1">NEX<b>TRADE</b><span style="color:#6e8aa9">®</span></a><div class="topmeta">THE WORLD IN MOTION · INTERACTIVE PRESENTATION</div><div class="top-actions"><button class="pill" id="motion" aria-label="Toggle motion">✳ MOTION ON</button><button class="pill" id="fullscreen">⛶ FULLSCREEN</button></div></header>
 <div class="progress" id="progress"></div><nav class="dots" id="dots" aria-label="Slide navigation"></nav>
 <main>
@@ -83,6 +102,19 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){document.querySelecto
 const hero=document.querySelector('.hero-art');if(hero&&matchMedia('(hover:hover) and (pointer:fine)').matches){hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;hero.querySelector('.orb-fallback').style.transform='translate3d('+x*14+'px,'+y*14+'px,0) scale(1.045)';hero.querySelectorAll('.orbit').forEach((o,i)=>o.style.marginLeft=(x*(i? -12:12))+'px')});hero.addEventListener('pointerleave',()=>{hero.querySelector('.orb-fallback').style.transform='';hero.querySelectorAll('.orbit').forEach(o=>o.style.marginLeft='')})}
 if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);gsap.utils.toArray('.feature').forEach(el=>gsap.fromTo(el,{y:35,opacity:0},{y:0,opacity:1,duration:.8,ease:'power3.out',scrollTrigger:{trigger:el, start:'top 88%',once:true}}))}
 if(window.THREE){const canvas=document.getElementById('globe'),host=canvas.parentElement;try{const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(42,1,.1,100);camera.position.z=4.2;const sphere=new THREE.Mesh(new THREE.IcosahedronGeometry(1.05,5),new THREE.MeshStandardMaterial({color:0x1689d5,metalness:.65,roughness:.27,wireframe:false}));scene.add(sphere);const wire=new THREE.Mesh(new THREE.IcosahedronGeometry(1.075,2),new THREE.MeshBasicMaterial({color:0x8be4ff,wireframe:true,transparent:true,opacity:.12}));scene.add(wire);scene.add(new THREE.AmbientLight(0x9bdcff,1.5));const light=new THREE.PointLight(0x49baff,24);light.position.set(2,2,3);scene.add(light);function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}resize();addEventListener('resize',resize);function tick(){requestAnimationFrame(tick);sphere.rotation.y+=.0028;sphere.rotation.x+=.0008;wire.rotation.y-=.0018;renderer.render(scene,camera)}tick()}catch(e){console.warn('3D visual fallback active',e)}}
+
+// CINEMATIC MOTION ENGINE: Anime.js kinetic type + GSAP scene reveals + canvas particles
+const motionField=document.getElementById('motion-field'),mctx=motionField?.getContext('2d');
+let particles=[],fieldW=0,fieldH=0,fieldRAF=0,fieldPointer={x:-1000,y:-1000};
+function sizeField(){if(!motionField||!mctx)return;fieldW=motionField.width=Math.floor(innerWidth*Math.min(devicePixelRatio||1,1.5));fieldH=motionField.height=Math.floor(innerHeight*Math.min(devicePixelRatio||1,1.5));motionField.style.width=innerWidth+'px';motionField.style.height=innerHeight+'px';particles=Array.from({length:Math.min(85,Math.floor(innerWidth/17))},()=>({x:Math.random()*fieldW,y:Math.random()*fieldH,vx:(Math.random()-.5)*.24,vy:(Math.random()-.5)*.24,r:Math.random()*1.5+.35,a:Math.random()*.42+.12}))}
+function drawField(){if(!mctx||document.body.classList.contains('motion-paused')||matchMedia('(prefers-reduced-motion: reduce)').matches){fieldRAF=requestAnimationFrame(drawField);return}mctx.clearRect(0,0,fieldW,fieldH);const scale=Math.min(devicePixelRatio||1,1.5);for(let i=0;i<particles.length;i++){const p=particles[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>fieldW)p.vx*=-1;if(p.y<0||p.y>fieldH)p.vy*=-1;const dx=p.x-fieldPointer.x*scale,dy=p.y-fieldPointer.y*scale,d=Math.hypot(dx,dy);if(d<130*scale){p.x+=dx/(d||1)*.18;p.y+=dy/(d||1)*.18}mctx.beginPath();mctx.arc(p.x,p.y,p.r*scale,0,Math.PI*2);mctx.fillStyle='rgba(106,205,255,'+p.a+')';mctx.fill();for(let j=i+1;j<particles.length;j++){const q=particles[j],dist=Math.hypot(p.x-q.x,p.y-q.y);if(dist<105*scale){mctx.beginPath();mctx.moveTo(p.x,p.y);mctx.lineTo(q.x,q.y);mctx.strokeStyle='rgba(68,163,230,'+(.105*(1-dist/(105*scale)))+')';mctx.lineWidth=.7*scale;mctx.stroke()}}}fieldRAF=requestAnimationFrame(drawField)}
+sizeField();addEventListener('resize',sizeField,{passive:true});addEventListener('pointermove',e=>{fieldPointer.x=e.clientX;fieldPointer.y=e.clientY},{passive:true});drawField();
+addEventListener('pointerdown',e=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.body.classList.contains('motion-paused'))return;const ripple=document.createElement('i');ripple.className='ripple-ring';ripple.style.left=e.clientX+'px';ripple.style.top=e.clientY+'px';document.body.appendChild(ripple);ripple.addEventListener('animationend',()=>ripple.remove(),{once:true})},{passive:true});
+function kineticType(slide){if(!window.anime||matchMedia('(prefers-reduced-motion: reduce)').matches)return;slide.querySelectorAll('h1,h2,.quote').forEach(el=>{if(el.dataset.kinetic)return;el.dataset.kinetic='1';const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode())if(walker.currentNode.nodeValue.trim())nodes.push(walker.currentNode);nodes.forEach(node=>{const frag=document.createDocumentFragment();for(const ch of node.nodeValue){if(ch===' '||ch==='\n'){frag.appendChild(document.createTextNode(ch));continue}const span=document.createElement('span');span.className='kinetic-char';span.textContent=ch;frag.appendChild(span)}node.parentNode.replaceChild(frag,node)});anime({targets:el.querySelectorAll('.kinetic-char'),translateY:[42,0],rotateX:[-65,0],opacity:[0,1],delay:anime.stagger(13,{start:100}),duration:1050,easing:'easeOutExpo'})})}
+const baseObserver=observer;
+const kineticObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){kineticType(entry.target);if(window.gsap&&!document.body.classList.contains('motion-paused')){const visual=entry.target.querySelector('.network,.rings,.hero-art');if(visual)gsap.fromTo(visual,{y:22,scale:.97,opacity:.65},{y:0,scale:1,opacity:1,duration:1.35,ease:'power3.out',overwrite:'auto'})}}}),{threshold:.5});
+slides.forEach(s=>kineticObserver.observe(s));
+
 })();
 </script>
 <script type="module">import { animate, spring } from 'https://cdn.jsdelivr.net/npm/motion@12.23.24/+esm';document.querySelectorAll('.market-row').forEach(el=>{el.addEventListener('pointerenter',()=>animate(el,{x:-8},{type:spring,stiffness:240,damping:18}));el.addEventListener('pointerleave',()=>animate(el,{x:0},{type:spring,stiffness:240,damping:18}))});</script>
