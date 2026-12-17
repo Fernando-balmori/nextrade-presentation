@@ -41,3 +41,7 @@
 .transition-wipe i{display:block;width:min(240px,35vw);height:2px;margin-top:30px;background:linear-gradient(90deg,#48baff,transparent);box-shadow:0 0 20px #48baff}
 @media(max-width:700px){.transition-wipe>div{width:80vw}.transition-wipe strong{font-size:clamp(40px,11vw,72px)}}
 @media(prefers-reduced-motion:reduce){.transition-wipe{display:none!important}}
+
+/* Cobe interactive globe */
+.cobe-globe{z-index:4;display:grid;place-items:center;pointer-events:none}.cobe-globe canvas{width:100%;height:100%;max-width:100%;display:block;opacity:0;transition:opacity .7s ease;cursor:grab;pointer-events:auto;touch-action:pan-y;filter:drop-shadow(0 0 34px #168bdb38)}.cobe-globe canvas:active{cursor:grabbing}
+@media(prefers-reduced-motion:reduce){.cobe-globe canvas{transition:none}}
