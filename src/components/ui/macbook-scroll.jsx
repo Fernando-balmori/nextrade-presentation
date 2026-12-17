@@ -9,19 +9,16 @@ function Keyboard() {
     <div className="aceternity-key-row"><span>fn</span><span>⌃</span><span>⌥</span><span>⌘</span><span className="space-key"/><span>⌘</span><span>⌥</span><span>← ↑ ↓ →</span></div>
   </div>;
 }
-export function MacbookScroll({src,showGradient=false,title,badge}) {
-  const ref=useRef(null);
-  const [isMobile,setIsMobile]=useState(false);
-  const {scrollYProgress}=useScroll({target:ref,offset:["start start","end start"]});
-  useEffect(()=>{const update=()=>setIsMobile(window.innerWidth<768);update();window.addEventListener("resize",update);return()=>window.removeEventListener("resize",update)},[]);
-  const scaleX=useTransform(scrollYProgress,[0,.3],[1.2,isMobile?1:1.5]);
-  const scaleY=useTransform(scrollYProgress,[0,.3],[.6,isMobile?1:1.5]);
-  const translate=useTransform(scrollYProgress,[0,1],[0,1500]);
-  const rotate=useTransform(scrollYProgress,[.1,.12,.3],[-28,-28,0]);
-  const textTransform=useTransform(scrollYProgress,[0,.3],[0,100]);
-  const textOpacity=useTransform(scrollYProgress,[0,.2],[1,0]);
+export function MacbookScroll({src,showGradient=false,title,badge,scrollTarget}) {
+  const {scrollYProgress}=useScroll({target:scrollTarget,offset:["start start","end start"]});
+  const scaleX=useTransform(scrollYProgress,[0,.25,.65],[.88,1,1.28]);
+  const scaleY=useTransform(scrollYProgress,[0,.25,.65],[.88,1,1.28]);
+  const translate=useTransform(scrollYProgress,[0,.25,.65],[85,30,0]);
+  const rotate=useTransform(scrollYProgress,[0,.18,.55],[-28,-28,0]);
+  const textTransform=useTransform(scrollYProgress,[0,.25],[0,65]);
+  const textOpacity=useTransform(scrollYProgress,[0,.18],[1,0]);
   return <div className="aceternity-macbook-real">
-    <motion.h2 className="aceternity-real-title" style={{y:textTransform,opacity:textOpacity}}>{title||<>This Macbook is built with Tailwindcss.<br/>No kidding.</>}</motion.h2>
+    <motion.h2 className="aceternity-real-title" style={{y:textTransform,opacity:textOpacity}}>{title||<>Explore NexTrade.<br/>Markets in one view.</>}</motion.h2>
     <div className="aceternity-real-laptop">
       <div className="aceternity-real-lid">
         <div className="aceternity-real-back"><span className="aceternity-logo">N</span></div>
