@@ -247,3 +247,25 @@
  .s4 .orbit-stage{width:min(86vw,440px)}
 }
 @media(max-width:520px){.s4{min-height:820px!important}.s4 .orbit-stage{width:88vw}}
+
+/* Interactive technology icon cloud — dedicated technology showcase. */
+.tech-scene{width:100%;display:grid;grid-template-columns:.85fr 1.15fr;gap:4vw;align-items:center}
+.tech-copy h2{font-size:clamp(48px,6.1vw,82px);line-height:.94;letter-spacing:-.08em;margin:0 0 24px}
+.tech-copy>p{max-width:440px;color:#b5c8df;font-size:15px;line-height:1.75}
+.tech-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:27px}
+.tech-tags span{padding:8px 10px;border:1px solid #6bbcff35;border-radius:30px;color:#9fc5e4;font:8px "DM Mono",monospace;letter-spacing:.1em}
+.tech-cloud-panel{position:relative;min-height:490px;border:1px solid #70bfff35;border-radius:24px;background:radial-gradient(ellipse at 50% 46%,#124c7c44,transparent 65%),linear-gradient(145deg,#0b2441aa,#061329dd);box-shadow:inset 0 1px #ffffff12,0 30px 90px #0005;overflow:hidden;padding:18px 22px 15px}
+.tech-cloud-panel:before{content:"";position:absolute;inset:12px;border:1px solid #75bfff12;border-radius:17px;pointer-events:none}
+.tech-cloud-label,.tech-cloud-foot{position:relative;z-index:2;display:flex;justify-content:space-between;color:#83b8df;font:8px "DM Mono",monospace;letter-spacing:.15em}
+.tech-cloud-label i{font-style:normal;color:#4abfff}
+.tech-icon-cloud{height:405px;width:100%;position:relative;z-index:1}
+.tech-icon-cloud>div{height:100%!important;min-height:360px!important}
+.tech-icon-cloud canvas{max-width:100%}
+.tech-cloud-loading{height:100%;min-height:360px;display:grid;place-content:center;text-align:center;gap:10px;color:#91bce0;font:10px "DM Mono",monospace;letter-spacing:.15em}
+.tech-cloud-loading span{color:#48baff;letter-spacing:.5em}
+.tech-cloud-foot{justify-content:center;text-align:center;letter-spacing:.06em;color:#7899ba}
+@media(max-width:900px){.tech-scene{grid-template-columns:1fr;gap:15px}.tech-copy{text-align:center}.tech-copy .tag{justify-content:center}.tech-copy>p{margin-inline:auto}.tech-tags{justify-content:center}.tech-cloud-panel{min-height:390px}.tech-icon-cloud{height:315px}.tech-icon-cloud>div{min-height:290px!important}}
+@media(max-width:520px){.tech-copy h2{font-size:48px}.tech-cloud-panel{padding:14px 10px;min-height:340px}.tech-icon-cloud{height:265px}.tech-icon-cloud>div{min-height:245px!important}.tech-cloud-foot{font-size:7px}}
+/* Clear the retired MacBook scene's old 900vh minimum and allow slide 05 to end normally. */
+.s4 .inner{min-height:0!important;height:100%!important}
+@media(max-width:850px){.s4 .inner{height:auto!important;min-height:0!important}}
