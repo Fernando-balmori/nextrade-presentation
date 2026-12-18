@@ -124,24 +124,6 @@
 }
 
 
-/* From Uiverse.io by jeremyssocial - https://uiverse.io/jeremyssocial/ugly-bullfrog-62
- * MIT License, Copyright (c) jeremyssocial (nr.bln)
- * NexTrade-scoped adaptation: electric cyan terminal transition.
- */
-@keyframes nexBlinkCursor{50%{border-right-color:transparent}}
-@keyframes nexTypeAndDelete{0%,10%{width:0}45%,55%{width:6.2em}90%,100%{width:0}}
-.nex-terminal-overlay{position:fixed;z-index:120;left:50%;top:50%;width:12em;height:4.7em;transform:translate(-50%,-50%);display:block;pointer-events:none;background:none!important;backdrop-filter:none!important;animation:nexTerminalAppear .22s ease-out both}
-.nex-terminal-loader{border:.1em solid #34404a;background:linear-gradient(145deg,#1b2025,#11161b);color:#53d9ff;font-family:"Courier New",Courier,monospace;font-size:1em;padding:1.5em 1em;width:12em;box-shadow:0 0 0 1px #ffffff10,0 12px 45px #0009,0 0 18px #48baff12;border-radius:6px;position:relative;overflow:hidden;box-sizing:border-box}
-.nex-terminal-header{position:absolute;top:0;left:0;right:0;height:1.5em;background:linear-gradient(90deg,#18334c,#10243a);border-top-left-radius:5px;border-top-right-radius:5px;padding:0 .4em;box-sizing:border-box;border-bottom:1px solid #2d5a7a}
-.nex-terminal-controls{float:right;display:flex;gap:.4em;align-items:center;height:100%}
-.nex-terminal-control{display:inline-block;width:.6em;height:.6em;border-radius:50%;background:#66849b;box-shadow:0 0 7px currentColor}
-.nex-terminal-control.nex-close{background:#ff657b;color:#ff657b}.nex-terminal-control.nex-minimize{background:#f6c85f;color:#f6c85f}.nex-terminal-control.nex-maximize{background:#39d9bb;color:#39d9bb}
-.nex-terminal-title{float:left;line-height:1.5em;color:#d9efff;font-size:.82em;letter-spacing:.04em}
-.nex-terminal-text{display:inline-block;white-space:nowrap;overflow:hidden;border-right:.2em solid #48cfff;animation:nexTypeAndDelete 4s steps(11) infinite,nexBlinkCursor .5s step-end infinite alternate;margin-top:1.5em;text-shadow:0 0 12px #42cfff88}
-@keyframes nexTerminalAppear{from{opacity:0}to{opacity:1}}
-@media(prefers-reduced-motion:reduce){.nex-terminal-overlay{animation:none}.nex-terminal-text{animation:none;width:6.2em;border-right:0}}
-
-
 /* MacBook showcase refinement: cleaner proportions, realistic hinge and aluminium base */
 .s4{height:220vh!important;min-height:220vh!important;overflow:visible!important}
 .s4 .inner{position:sticky!important;top:76px!important;height:calc(100svh - 76px)!important;min-height:0!important;overflow:visible!important;transform:none!important;filter:none!important}
