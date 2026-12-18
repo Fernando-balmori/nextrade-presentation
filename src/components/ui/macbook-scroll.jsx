@@ -28,9 +28,9 @@ export function MacbookScroll({ src, showGradient = false, title, badge }) {
   }, []);
 
   // Open the lid, push into a screen-only close-up, then reveal annotations in sequence.
-  const scaleX = useTransform(scrollYProgress, [0, 0.24, 0.43, 0.58], [1.2, isMobile ? 1 : 1.5, isMobile ? 1.08 : 2.12, isMobile ? 1.08 : 2.12]);
-  const scaleY = useTransform(scrollYProgress, [0, 0.24, 0.43, 0.58], [0.6, isMobile ? 1 : 1.5, isMobile ? 1.28 : 1.88, isMobile ? 1.28 : 1.88]);
-  const translate = useTransform(scrollYProgress, [0, 0.24, 0.43, 1], [0, 420, 420, 420]);
+  const scaleX = useTransform(scrollYProgress, [0, 0.24, 0.43, 0.58], [1.2, isMobile ? 1 : 1.5, isMobile ? 1.12 : 2.75, isMobile ? 1.12 : 2.75]);
+  const scaleY = useTransform(scrollYProgress, [0, 0.24, 0.43, 0.58], [0.6, isMobile ? 1 : 1.5, isMobile ? 1.25 : 2.35, isMobile ? 1.25 : 2.35]);
+  const translate = useTransform(scrollYProgress, [0, 0.24, 0.43, 1], [0, 180, 180, 180]);
   const rotate = useTransform(scrollYProgress, [0.08, 0.11, 0.25, 1], [-28, -28, 0, 0]);
   const textTransform = useTransform(scrollYProgress, [0, 0.18], [0, 100]);
   const textOpacity = useTransform(scrollYProgress, [0, 0.13], [1, 0]);
