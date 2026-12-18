@@ -36,12 +36,12 @@ export function MacbookScroll({ src, showGradient = false, title, badge }) {
   const textOpacity = useTransform(scrollYProgress, [0, 0.13], [1, 0]);
   const baseOpacity = useTransform(scrollYProgress, [0.31, 0.39], [1, 0]);
   const baseScale = useTransform(scrollYProgress, [0.31, 0.39], [1, 0.86]);
-  const calloutOne = useTransform(scrollYProgress, [0.48, 0.54], [0, 1]);
-  const calloutTwo = useTransform(scrollYProgress, [0.56, 0.62], [0, 1]);
-  const calloutThree = useTransform(scrollYProgress, [0.64, 0.70], [0, 1]);
+  const calloutOne = useTransform(scrollYProgress, [0.66, 0.72], [0, 1]);
+  const calloutTwo = useTransform(scrollYProgress, [0.76, 0.82], [0, 1]);
+  const calloutThree = useTransform(scrollYProgress, [0.86, 0.92], [0, 1]);
 
   return (
-    <div ref={ref} className="relative flex min-h-[500vh] shrink-0 flex-col items-center justify-start py-0 [perspective:800px]">
+    <div ref={ref} className="relative flex min-h-[900vh] shrink-0 flex-col items-center justify-start py-0 [perspective:800px]">
       <motion.h2
         style={{ translateY: textTransform, opacity: textOpacity }}
         className="mb-10 max-w-3xl px-6 text-center text-3xl font-bold tracking-tight text-white md:mb-14 md:text-5xl"
