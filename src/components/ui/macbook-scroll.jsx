@@ -27,9 +27,9 @@ export function MacbookScroll({ src, showGradient = false, title, badge }) {
     return () => window.removeEventListener("resize", update);
   }, []);
 
-  const scaleX = useTransform(scrollYProgress, [0, 0.3], [1, isMobile ? 0.92 : 1.12]);
-  const scaleY = useTransform(scrollYProgress, [0, 0.3], [0.6, isMobile ? 0.85 : 1]);
-  const translate = useTransform(scrollYProgress, [0, 0.3], [0, 0]);
+  const scaleX = useTransform(scrollYProgress, [0, 0.3], [1.2, isMobile ? 1 : 1.5]);
+  const scaleY = useTransform(scrollYProgress, [0, 0.3], [0.6, isMobile ? 1 : 1.5]);
+  const translate = useTransform(scrollYProgress, [0, 0.3, 0.4, 1], [0, 420, 420, 420]);
   const rotate = useTransform(scrollYProgress, [0.1, 0.12, 0.3], [-28, -28, 0]);
   const textTransform = useTransform(scrollYProgress, [0, 0.3], [0, 100]);
   const textOpacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
@@ -37,14 +37,14 @@ export function MacbookScroll({ src, showGradient = false, title, badge }) {
   const extendedY = useTransform(scrollYProgress, [0.25, 0.34], [16, 0]);
 
   return (
-    <div ref={ref} className="relative flex min-h-[200vh] shrink-0 flex-col items-center justify-start pt-10 [perspective:1000px] md:pt-14">
+    <div ref={ref} className="relative flex min-h-[200vh] shrink-0 flex-col items-center justify-start py-0 [perspective:800px] md:py-24">
       <motion.h2
         style={{ translateY: textTransform, opacity: textOpacity }}
         className="mb-10 max-w-3xl px-6 text-center text-3xl font-bold tracking-tight text-white md:mb-14 md:text-5xl"
       >
         {title || <>Meet your markets.<br />All in one view.</>}
       </motion.h2>
-      <div className="sticky top-1/2 z-10 flex w-full -translate-y-1/2 scale-[.68] flex-col items-center justify-center sm:scale-90 md:scale-100">
+      <div className="sticky top-1/2 z-10 flex w-full -translate-y-1/2 flex-col items-center justify-center">
         <div className="relative flex w-full flex-col items-center">
           <Lid src={src} scaleX={scaleX} scaleY={scaleY} rotate={rotate} translate={translate} labelsOpacity={extendedOpacity} labelsY={extendedY} />
           <div className="relative -z-10 -mt-1 h-[17rem] w-[32rem] max-w-[94vw] overflow-hidden rounded-2xl bg-[#aeb9c7] shadow-[0_35px_90px_#0009]">
@@ -89,7 +89,7 @@ function Lid({ scaleX, scaleY, rotate, translate, src, labelsOpacity, labelsY })
 }
 
 function Trackpad() {
-  return <div className="mx-auto my-1 h-20 w-[40%] rounded-xl" style={{ boxShadow: "0px 0px 1px 1px #00000020 inset" }} />;
+  return <div className="mx-auto my-1 h-32 w-[40%] rounded-xl" style={{ boxShadow: "0px 0px 1px 1px #00000020 inset" }} />;
 }
 
 function Keypad() {
