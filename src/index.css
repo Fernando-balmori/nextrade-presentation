@@ -206,3 +206,28 @@
 .s4 .macbook-story>div:last-child{width:100%;height:auto!important;min-height:900vh!important;overflow:visible!important}
 @media(max-width:900px){.s4{height:auto!important;min-height:900vh!important}.s4 .inner,.s4 .macbook-story{height:auto!important;min-height:0!important}.s4 .macbook-story>div:last-child{min-height:900vh!important}}
 @media(max-width:500px){.s4{height:auto!important;min-height:900vh!important}.s4 .inner,.s4 .macbook-story{height:auto!important;min-height:0!important}.s4 .macbook-story>div:last-child{min-height:900vh!important}}
+
+/* Slide 05 — orbiting market constellation */
+@keyframes orbit{from{transform:rotate(0deg) translateY(calc(var(--radius)*1px)) rotate(0deg)}to{transform:rotate(360deg) translateY(calc(var(--radius)*1px)) rotate(-360deg)}}
+.orbiting-circle{width:48px;height:48px;animation:orbit calc(var(--duration)*1s) linear infinite;animation-delay:calc(var(--delay)*1000ms);will-change:transform}
+.orbiting-circle.orbit-reverse{animation-direction:reverse}
+.orbit-track{stroke:#7bcaff30;stroke-width:1;stroke-dasharray:3 7}
+.orbit-showcase{width:100%;display:grid;grid-template-columns:.9fr 1.1fr;gap:4vw;align-items:center}
+.orbit-copy h2{font-size:clamp(48px,6.6vw,88px);line-height:.94;letter-spacing:-.08em;margin:0 0 24px}
+.orbit-copy>p{max-width:510px;color:#b5c8df;font-size:16px;line-height:1.75}
+.orbit-copy .orbit-caption{font-size:13px;color:#819dbb;margin-top:12px}
+.orbit-legend{display:flex;flex-wrap:wrap;gap:15px 20px;margin-top:28px;font:9px "DM Mono",monospace;letter-spacing:.1em;color:#9eb8d4}
+.orbit-legend span{display:flex;align-items:center;gap:7px}
+.orbit-legend i{width:5px;height:5px;border-radius:50%;background:var(--blue);box-shadow:0 0 10px var(--blue)}
+.orbit-stage{position:relative;width:min(100%,520px);aspect-ratio:1;margin:auto;display:grid;place-items:center;isolation:isolate}
+.orbit-stage:before{content:"";position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,#1265a52b,transparent 68%);filter:blur(12px);z-index:-1}
+.orbit-center{width:132px;height:132px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#123b64,#07172e);border:1px solid #70caff75;box-shadow:0 0 55px #168de044,inset 0 0 25px #5dbdff18;z-index:3;font-size:22px;font-weight:800;letter-spacing:-.06em}
+.orbit-center span{color:#f5fbff}.orbit-center b{color:var(--blue)}.orbit-center small{font:8px "DM Mono",monospace;letter-spacing:.16em;color:#8daecc;margin-top:7px}
+.orbit-icon{border:1px solid #8ccfff55;background:linear-gradient(145deg,#14385c,#07182e);color:#eaf7ff;box-shadow:0 8px 30px #0008,0 0 22px #38aaff24}
+.orbit-icon svg{width:22px;height:22px;stroke-width:1.8}
+.orbit-inner{width:43px;height:43px;color:#76d5ff}
+.orbit-outer{width:53px;height:53px;color:#d9efff}
+.s4{height:100svh!important;min-height:680px!important;max-height:none!important;overflow:hidden!important;scroll-snap-align:start!important}
+.s4 .inner,.s4 .macbook-story,.s4 .macbook-story>div:last-child{height:100%!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+@media(max-width:850px){.orbit-showcase{grid-template-columns:1fr;gap:12px}.orbit-copy{text-align:center}.orbit-copy .tag{justify-content:center}.orbit-copy>p{margin-left:auto;margin-right:auto}.orbit-legend{justify-content:center}.orbit-stage{width:min(86vw,440px)}}
+@media(max-width:520px){.orbit-stage{width:88vw}.orbit-copy h2{font-size:48px}.orbit-copy>p{font-size:13px}.orbit-outer{width:45px;height:45px}}
