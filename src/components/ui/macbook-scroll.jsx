@@ -27,8 +27,8 @@ export function MacbookScroll({ src, showGradient = false, title, badge }) {
     return () => window.removeEventListener("resize", update);
   }, []);
 
-  const scaleX = useTransform(scrollYProgress, [0, 0.3], [1.2, isMobile ? 1 : 1.5]);
-  const scaleY = useTransform(scrollYProgress, [0, 0.3], [0.6, isMobile ? 1 : 1.5]);
+  const scaleX = useTransform(scrollYProgress, [0, 0.3], [1, isMobile ? 0.92 : 1.12]);
+  const scaleY = useTransform(scrollYProgress, [0, 0.3], [0.6, isMobile ? 0.85 : 1]);
   const translate = useTransform(scrollYProgress, [0, 0.3], [0, 0]);
   const rotate = useTransform(scrollYProgress, [0.1, 0.12, 0.3], [-28, -28, 0]);
   const textTransform = useTransform(scrollYProgress, [0, 0.3], [0, 100]);
@@ -47,7 +47,7 @@ export function MacbookScroll({ src, showGradient = false, title, badge }) {
       <div className="sticky top-1/2 z-10 flex w-full -translate-y-1/2 scale-[.68] flex-col items-center justify-center sm:scale-90 md:scale-100">
         <div className="relative flex w-full flex-col items-center">
           <Lid src={src} scaleX={scaleX} scaleY={scaleY} rotate={rotate} translate={translate} labelsOpacity={extendedOpacity} labelsY={extendedY} />
-          <div className="relative -z-10 -mt-1 h-[22rem] w-[32rem] max-w-[94vw] overflow-hidden rounded-2xl bg-[#aeb9c7] shadow-[0_35px_90px_#0009]">
+          <div className="relative -z-10 -mt-1 h-[17rem] w-[32rem] max-w-[94vw] overflow-hidden rounded-2xl bg-[#aeb9c7] shadow-[0_35px_90px_#0009]">
             <div className="relative h-10 w-full"><div className="absolute inset-x-0 mx-auto h-4 w-[80%] rounded-b bg-[#050505]" /></div>
             <div className="relative flex"><div className="mx-auto h-full w-[10%] overflow-hidden"><SpeakerGrid /></div><div className="mx-auto h-full w-[80%]"><Keypad /></div><div className="mx-auto h-full w-[10%] overflow-hidden"><SpeakerGrid /></div></div>
             <Trackpad />
@@ -89,7 +89,7 @@ function Lid({ scaleX, scaleY, rotate, translate, src, labelsOpacity, labelsY })
 }
 
 function Trackpad() {
-  return <div className="mx-auto my-1 h-32 w-[40%] rounded-xl" style={{ boxShadow: "0px 0px 1px 1px #00000020 inset" }} />;
+  return <div className="mx-auto my-1 h-20 w-[40%] rounded-xl" style={{ boxShadow: "0px 0px 1px 1px #00000020 inset" }} />;
 }
 
 function Keypad() {
