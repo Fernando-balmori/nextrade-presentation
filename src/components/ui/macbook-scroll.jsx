@@ -27,17 +27,21 @@ export function MacbookScroll({ src, showGradient = false, title, badge }) {
     return () => window.removeEventListener("resize", update);
   }, []);
 
-  const scaleX = useTransform(scrollYProgress, [0, 0.3], [1.2, isMobile ? 1 : 1.5]);
-  const scaleY = useTransform(scrollYProgress, [0, 0.3], [0.6, isMobile ? 1 : 1.5]);
-  const translate = useTransform(scrollYProgress, [0, 0.3, 0.4, 1], [0, 420, 420, 420]);
-  const rotate = useTransform(scrollYProgress, [0.1, 0.12, 0.3], [-28, -28, 0]);
-  const textTransform = useTransform(scrollYProgress, [0, 0.3], [0, 100]);
-  const textOpacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
-  const extendedOpacity = useTransform(scrollYProgress, [0.25, 0.34], [0, 1]);
-  const extendedY = useTransform(scrollYProgress, [0.25, 0.34], [16, 0]);
+  // Open the lid, push into a screen-only close-up, then reveal annotations in sequence.
+  const scaleX = useTransform(scrollYProgress, [0, 0.24, 0.43, 0.58], [1.2, isMobile ? 1 : 1.5, isMobile ? 1.08 : 2.12, isMobile ? 1.08 : 2.12]);
+  const scaleY = useTransform(scrollYProgress, [0, 0.24, 0.43, 0.58], [0.6, isMobile ? 1 : 1.5, isMobile ? 1.28 : 1.88, isMobile ? 1.28 : 1.88]);
+  const translate = useTransform(scrollYProgress, [0, 0.24, 0.43, 1], [0, 420, 420, 420]);
+  const rotate = useTransform(scrollYProgress, [0.08, 0.11, 0.25, 1], [-28, -28, 0, 0]);
+  const textTransform = useTransform(scrollYProgress, [0, 0.18], [0, 100]);
+  const textOpacity = useTransform(scrollYProgress, [0, 0.13], [1, 0]);
+  const baseOpacity = useTransform(scrollYProgress, [0.31, 0.39], [1, 0]);
+  const baseScale = useTransform(scrollYProgress, [0.31, 0.39], [1, 0.86]);
+  const calloutOne = useTransform(scrollYProgress, [0.48, 0.54], [0, 1]);
+  const calloutTwo = useTransform(scrollYProgress, [0.56, 0.62], [0, 1]);
+  const calloutThree = useTransform(scrollYProgress, [0.64, 0.70], [0, 1]);
 
   return (
-    <div ref={ref} className="relative flex min-h-[200vh] shrink-0 flex-col items-center justify-start py-0 [perspective:800px] md:py-24">
+    <div ref={ref} className="relative flex min-h-[500vh] shrink-0 flex-col items-center justify-start py-0 [perspective:800px]">
       <motion.h2
         style={{ translateY: textTransform, opacity: textOpacity }}
         className="mb-10 max-w-3xl px-6 text-center text-3xl font-bold tracking-tight text-white md:mb-14 md:text-5xl"
@@ -46,22 +50,22 @@ export function MacbookScroll({ src, showGradient = false, title, badge }) {
       </motion.h2>
       <div className="sticky top-1/2 z-10 flex w-full -translate-y-1/2 flex-col items-center justify-center">
         <div className="relative flex w-full flex-col items-center">
-          <Lid src={src} scaleX={scaleX} scaleY={scaleY} rotate={rotate} translate={translate} labelsOpacity={extendedOpacity} labelsY={extendedY} />
-          <div className="relative -z-10 -mt-1 h-[17rem] w-[32rem] max-w-[94vw] overflow-hidden rounded-2xl bg-[#aeb9c7] shadow-[0_35px_90px_#0009]">
+          <Lid src={src} scaleX={scaleX} scaleY={scaleY} rotate={rotate} translate={translate} callouts={[calloutOne, calloutTwo, calloutThree]} />
+          <motion.div style={{ opacity: baseOpacity, scale: baseScale }} className="relative -z-10 -mt-1 h-[17rem] w-[32rem] max-w-[94vw] overflow-hidden rounded-2xl bg-[#aeb9c7] shadow-[0_35px_90px_#0009]">
             <div className="relative h-10 w-full"><div className="absolute inset-x-0 mx-auto h-4 w-[80%] rounded-b bg-[#050505]" /></div>
             <div className="relative flex"><div className="mx-auto h-full w-[10%] overflow-hidden"><SpeakerGrid /></div><div className="mx-auto h-full w-[80%]"><Keypad /></div><div className="mx-auto h-full w-[10%] overflow-hidden"><SpeakerGrid /></div></div>
             <Trackpad />
             <div className="absolute inset-x-0 bottom-0 mx-auto h-2 w-20 rounded-t-3xl bg-gradient-to-t from-[#272729] to-[#050505]" />
             {showGradient && <div className="absolute inset-x-0 bottom-0 z-50 h-40 w-full bg-gradient-to-t from-[#061329] via-[#061329] to-transparent" />}
             {badge && <div className="absolute bottom-4 left-4 text-xs text-slate-800">{badge}</div>}
-          </div>
+          </motion.div>
         </div>
       </div>
     </div>
   );
 }
 
-function Lid({ scaleX, scaleY, rotate, translate, src, labelsOpacity, labelsY }) {
+function Lid({ scaleX, scaleY, rotate, translate, src, callouts }) {
   return (
     <div className="relative [perspective:800px]">
       <div
@@ -78,13 +82,26 @@ function Lid({ scaleX, scaleY, rotate, translate, src, labelsOpacity, labelsY })
       >
         <div className="absolute inset-0 rounded-lg bg-[#272729]" />
         <img src={src} alt="NexTrade market dashboard displayed on a MacBook" className="absolute inset-0 h-full w-full rounded-lg object-cover object-left-top" />
-        <motion.div style={{ opacity: labelsOpacity, y: labelsY }} className="absolute inset-x-5 bottom-5 z-20 flex flex-wrap justify-center gap-2 pointer-events-none" aria-label="Dashboard screen labels">
-          <span className="rounded-md border border-sky-200/50 bg-[#061329]/90 px-2.5 py-1.5 text-[7px] font-bold tracking-[.12em] text-sky-100 shadow-lg sm:text-[9px]">01 · MARKET OVERVIEW</span>
-          <span className="rounded-md border border-sky-200/50 bg-[#061329]/90 px-2.5 py-1.5 text-[7px] font-bold tracking-[.12em] text-sky-100 shadow-lg sm:text-[9px]">02 · ASSET SNAPSHOT</span>
-          <span className="rounded-md border border-sky-200/50 bg-[#061329]/90 px-2.5 py-1.5 text-[7px] font-bold tracking-[.12em] text-sky-100 shadow-lg sm:text-[9px]">03 · PRICE MOVEMENT</span>
-        </motion.div>
+        <div className="pointer-events-none absolute inset-0 z-30" aria-label="Screen feature annotations">
+          <Callout progress={callouts[0]} className="left-[5%] top-[13%]" line="h-10 w-px left-5 top-full" dot="left-[19px] top-[calc(100%+38px)]" label="MARKET OVERVIEW" detail="A quick read of the wider market." />
+          <Callout progress={callouts[1]} className="right-[4%] top-[42%] text-right" line="h-px w-14 right-full top-4" dot="right-[calc(100%+54px)] top-[13px]" label="ASSET SNAPSHOT" detail="Key information, together." />
+          <Callout progress={callouts[2]} className="left-[25%] bottom-[5%]" line="h-9 w-px left-5 bottom-full" dot="left-[19px] bottom-[calc(100%+34px)]" label="PRICE MOVEMENT" detail="Visualise changes over time." />
+        </div>
       </motion.div>
     </div>
+  );
+}
+
+function Callout({ progress, className, line, dot, label, detail }) {
+  return (
+    <motion.div style={{ opacity: progress, scale: progress, y: 12 }} className={"absolute max-w-[150px] sm:max-w-[190px] " + className}>
+      <div className="relative rounded-md border border-sky-200/70 bg-[#061329]/95 px-2.5 py-2 shadow-[0_8px_35px_#000b,0_0_22px_#48baff30] backdrop-blur-md">
+        <div className="text-[7px] font-extrabold tracking-[.16em] text-[#8de1ff] sm:text-[10px]">{label}</div>
+        <div className="mt-1 text-[6px] leading-relaxed text-slate-100 sm:text-[9px]">{detail}</div>
+      </div>
+      <span className={"absolute " + line + " bg-sky-200/90 shadow-[0_0_8px_#48baff]"} />
+      <span className={"absolute " + dot + " h-2 w-2 rounded-full border border-white bg-[#48baff] shadow-[0_0_12px_3px_#48baff99]"} />
+    </motion.div>
   );
 }
 
