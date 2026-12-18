@@ -44,7 +44,7 @@ export function MacbookScroll({ src, showGradient = false, title, badge }) {
       >
         {title || <>Meet your markets.<br />All in one view.</>}
       </motion.h2>
-      <div className="sticky top-1/2 z-10 flex w-full -translate-y-1/2 flex-col items-center justify-center">
+      <div className="sticky top-1/2 z-10 flex w-full -translate-y-1/2 scale-[.68] flex-col items-center justify-center sm:scale-90 md:scale-100">
         <div className="relative flex w-full flex-col items-center">
           <Lid src={src} scaleX={scaleX} scaleY={scaleY} rotate={rotate} translate={translate} labelsOpacity={extendedOpacity} labelsY={extendedY} />
           <div className="relative -z-10 -mt-1 h-[22rem] w-[32rem] max-w-[94vw] overflow-hidden rounded-2xl bg-[#aeb9c7] shadow-[0_35px_90px_#0009]">
