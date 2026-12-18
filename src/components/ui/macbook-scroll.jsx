@@ -29,46 +29,39 @@ export function MacbookScroll({ src, showGradient = false, title, badge }) {
 
   const scaleX = useTransform(scrollYProgress, [0, 0.3], [1.2, isMobile ? 1 : 1.5]);
   const scaleY = useTransform(scrollYProgress, [0, 0.3], [0.6, isMobile ? 1 : 1.5]);
-  const translate = useTransform(scrollYProgress, [0, 1], [0, 1500]);
+  const translate = useTransform(scrollYProgress, [0, 0.3], [0, 0]);
   const rotate = useTransform(scrollYProgress, [0.1, 0.12, 0.3], [-28, -28, 0]);
   const textTransform = useTransform(scrollYProgress, [0, 0.3], [0, 100]);
   const textOpacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
-  const extendedOpacity = useTransform(scrollYProgress, [0.27, 0.38], [0, 1]);
-  const extendedY = useTransform(scrollYProgress, [0.27, 0.38], [22, 0]);
+  const extendedOpacity = useTransform(scrollYProgress, [0.25, 0.34], [0, 1]);
+  const extendedY = useTransform(scrollYProgress, [0.25, 0.34], [16, 0]);
 
   return (
-    <div ref={ref} className="flex min-h-[200vh] shrink-0 transform flex-col items-center justify-start py-20 [perspective:800px] sm:scale-90 md:scale-100 md:py-28">
+    <div ref={ref} className="relative flex min-h-[200vh] shrink-0 flex-col items-center justify-start pt-10 [perspective:1000px] md:pt-14">
       <motion.h2
         style={{ translateY: textTransform, opacity: textOpacity }}
-        className="mb-16 max-w-3xl px-6 text-center text-3xl font-bold tracking-tight text-white md:text-5xl"
+        className="mb-10 max-w-3xl px-6 text-center text-3xl font-bold tracking-tight text-white md:mb-14 md:text-5xl"
       >
         {title || <>Meet your markets.<br />All in one view.</>}
       </motion.h2>
-      <Lid src={src} scaleX={scaleX} scaleY={scaleY} rotate={rotate} translate={translate} />
-      <motion.div style={{ opacity: extendedOpacity, y: extendedY }} className="mt-8 flex flex-wrap items-center justify-center gap-3 px-4 text-[9px] font-semibold tracking-[.18em] text-sky-200 md:gap-5" aria-label="NexTrade dashboard features">
-        <span className="rounded-full border border-sky-300/30 bg-sky-400/10 px-4 py-2">01 / MARKET OVERVIEW</span>
-        <span className="rounded-full border border-sky-300/30 bg-sky-400/10 px-4 py-2">02 / ASSET SNAPSHOT</span>
-        <span className="rounded-full border border-sky-300/30 bg-sky-400/10 px-4 py-2">03 / PRICE MOVEMENT</span>
-      </motion.div>
-      <div className="relative -z-10 h-[22rem] w-[32rem] max-w-[94vw] overflow-hidden rounded-2xl bg-[#aeb9c7] shadow-[0_35px_90px_#0009]">
-        <div className="relative h-10 w-full">
-          <div className="absolute inset-x-0 mx-auto h-4 w-[80%] rounded-b bg-[#050505]" />
+      <div className="sticky top-1/2 z-10 flex w-full -translate-y-1/2 flex-col items-center justify-center">
+        <div className="relative flex w-full flex-col items-center">
+          <Lid src={src} scaleX={scaleX} scaleY={scaleY} rotate={rotate} translate={translate} labelsOpacity={extendedOpacity} labelsY={extendedY} />
+          <div className="relative -z-10 -mt-1 h-[22rem] w-[32rem] max-w-[94vw] overflow-hidden rounded-2xl bg-[#aeb9c7] shadow-[0_35px_90px_#0009]">
+            <div className="relative h-10 w-full"><div className="absolute inset-x-0 mx-auto h-4 w-[80%] rounded-b bg-[#050505]" /></div>
+            <div className="relative flex"><div className="mx-auto h-full w-[10%] overflow-hidden"><SpeakerGrid /></div><div className="mx-auto h-full w-[80%]"><Keypad /></div><div className="mx-auto h-full w-[10%] overflow-hidden"><SpeakerGrid /></div></div>
+            <Trackpad />
+            <div className="absolute inset-x-0 bottom-0 mx-auto h-2 w-20 rounded-t-3xl bg-gradient-to-t from-[#272729] to-[#050505]" />
+            {showGradient && <div className="absolute inset-x-0 bottom-0 z-50 h-40 w-full bg-gradient-to-t from-[#061329] via-[#061329] to-transparent" />}
+            {badge && <div className="absolute bottom-4 left-4 text-xs text-slate-800">{badge}</div>}
+          </div>
         </div>
-        <div className="relative flex">
-          <div className="mx-auto h-full w-[10%] overflow-hidden"><SpeakerGrid /></div>
-          <div className="mx-auto h-full w-[80%]"><Keypad /></div>
-          <div className="mx-auto h-full w-[10%] overflow-hidden"><SpeakerGrid /></div>
-        </div>
-        <Trackpad />
-        <div className="absolute inset-x-0 bottom-0 mx-auto h-2 w-20 rounded-t-3xl bg-gradient-to-t from-[#272729] to-[#050505]" />
-        {showGradient && <div className="absolute inset-x-0 bottom-0 z-50 h-40 w-full bg-gradient-to-t from-[#061329] via-[#061329] to-transparent" />}
-        {badge && <div className="absolute bottom-4 left-4 text-xs text-slate-800">{badge}</div>}
       </div>
     </div>
   );
 }
 
-function Lid({ scaleX, scaleY, rotate, translate, src }) {
+function Lid({ scaleX, scaleY, rotate, translate, src, labelsOpacity, labelsY }) {
   return (
     <div className="relative [perspective:800px]">
       <div
@@ -85,6 +78,11 @@ function Lid({ scaleX, scaleY, rotate, translate, src }) {
       >
         <div className="absolute inset-0 rounded-lg bg-[#272729]" />
         <img src={src} alt="NexTrade market dashboard displayed on a MacBook" className="absolute inset-0 h-full w-full rounded-lg object-cover object-left-top" />
+        <motion.div style={{ opacity: labelsOpacity, y: labelsY }} className="absolute inset-x-5 bottom-5 z-20 flex flex-wrap justify-center gap-2 pointer-events-none" aria-label="Dashboard screen labels">
+          <span className="rounded-md border border-sky-200/50 bg-[#061329]/90 px-2.5 py-1.5 text-[7px] font-bold tracking-[.12em] text-sky-100 shadow-lg sm:text-[9px]">01 · MARKET OVERVIEW</span>
+          <span className="rounded-md border border-sky-200/50 bg-[#061329]/90 px-2.5 py-1.5 text-[7px] font-bold tracking-[.12em] text-sky-100 shadow-lg sm:text-[9px]">02 · ASSET SNAPSHOT</span>
+          <span className="rounded-md border border-sky-200/50 bg-[#061329]/90 px-2.5 py-1.5 text-[7px] font-bold tracking-[.12em] text-sky-100 shadow-lg sm:text-[9px]">03 · PRICE MOVEMENT</span>
+        </motion.div>
       </motion.div>
     </div>
   );
