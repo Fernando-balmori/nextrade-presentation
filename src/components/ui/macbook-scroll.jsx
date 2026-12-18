@@ -28,9 +28,10 @@ export function MacbookScroll({ src, showGradient = false, title, badge }) {
   }, []);
 
   // Open the lid, push into a screen-only close-up, then reveal annotations in sequence.
-  const scaleX = useTransform(scrollYProgress, [0, 0.24, 0.43, 0.58], [1.2, isMobile ? 1 : 1.5, isMobile ? 1.12 : 2.75, isMobile ? 1.12 : 2.75]);
-  const scaleY = useTransform(scrollYProgress, [0, 0.24, 0.43, 0.58], [0.6, isMobile ? 1 : 1.5, isMobile ? 1.25 : 2.35, isMobile ? 1.25 : 2.35]);
-  const translate = useTransform(scrollYProgress, [0, 0.24, 0.43, 1], [0, 180, 180, 180]);
+  const scaleX = useTransform(scrollYProgress, [0, 0.24, 0.43, 0.58], [1.2, isMobile ? 1 : 1.5, isMobile ? 1.08 : 1.95, isMobile ? 1.08 : 1.95]);
+  const scaleY = useTransform(scrollYProgress, [0, 0.24, 0.43, 0.58], [0.6, isMobile ? 1 : 1.5, isMobile ? 1.18 : 1.72, isMobile ? 1.18 : 1.72]);
+  const translate = useTransform(scrollYProgress, [0, 0.24, 0.43, 1], [0, 0, 0, 0]);
+  const lidOpacity = useTransform(scrollYProgress, [0.18, 0.3], [1, 0]);
   const rotate = useTransform(scrollYProgress, [0.08, 0.11, 0.25, 1], [-28, -28, 0, 0]);
   const textTransform = useTransform(scrollYProgress, [0, 0.18], [0, 100]);
   const textOpacity = useTransform(scrollYProgress, [0, 0.13], [1, 0]);
@@ -50,7 +51,7 @@ export function MacbookScroll({ src, showGradient = false, title, badge }) {
       </motion.h2>
       <div className="sticky top-1/2 z-10 flex w-full -translate-y-1/2 flex-col items-center justify-center">
         <div className="relative flex w-full flex-col items-center">
-          <Lid src={src} scaleX={scaleX} scaleY={scaleY} rotate={rotate} translate={translate} callouts={[calloutOne, calloutTwo, calloutThree]} />
+          <Lid src={src} scaleX={scaleX} scaleY={scaleY} rotate={rotate} translate={translate} lidOpacity={lidOpacity} callouts={[calloutOne, calloutTwo, calloutThree]} />
           <motion.div style={{ opacity: baseOpacity, scale: baseScale }} className="relative -z-10 -mt-1 h-[17rem] w-[32rem] max-w-[94vw] overflow-hidden rounded-2xl bg-[#aeb9c7] shadow-[0_35px_90px_#0009]">
             <div className="relative h-10 w-full"><div className="absolute inset-x-0 mx-auto h-4 w-[80%] rounded-b bg-[#050505]" /></div>
             <div className="relative flex"><div className="mx-auto h-full w-[10%] overflow-hidden"><SpeakerGrid /></div><div className="mx-auto h-full w-[80%]"><Keypad /></div><div className="mx-auto h-full w-[10%] overflow-hidden"><SpeakerGrid /></div></div>
@@ -65,17 +66,17 @@ export function MacbookScroll({ src, showGradient = false, title, badge }) {
   );
 }
 
-function Lid({ scaleX, scaleY, rotate, translate, src, callouts }) {
+function Lid({ scaleX, scaleY, rotate, translate, lidOpacity, src, callouts }) {
   return (
     <div className="relative [perspective:800px]">
-      <div
-        style={{ transform: "perspective(800px) rotateX(-25deg) translateZ(0px)", transformOrigin: "bottom", transformStyle: "preserve-3d" }}
+      <motion.div
+        style={{ opacity: lidOpacity, transform: "perspective(800px) rotateX(-25deg) translateZ(0px)", transformOrigin: "bottom", transformStyle: "preserve-3d" }}
         className="relative h-[12rem] w-[32rem] max-w-[94vw] rounded-2xl bg-[#010101] p-2 shadow-[0_22px_60px_#0009]"
       >
         <div style={{ boxShadow: "0px 2px 0px 2px #171717 inset" }} className="absolute inset-0 flex items-center justify-center rounded-lg bg-[#010101]">
           <span className="text-white"><AceternityLogo /></span>
         </div>
-      </div>
+      </motion.div>
       <motion.div
         style={{ scaleX, scaleY, rotateX: rotate, translateY: translate, transformStyle: "preserve-3d", transformOrigin: "top" }}
         className="absolute inset-0 h-96 w-[32rem] max-w-[94vw] rounded-2xl bg-[#010101] p-2"
