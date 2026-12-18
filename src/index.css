@@ -189,3 +189,10 @@
 .s4 .macbook-story>div:last-child{width:100%;overflow:visible}
 @media(max-width:900px){.s4{height:500vh!important;min-height:500vh!important}.s4 .inner,.s4 .macbook-story{min-height:500vh!important}}
 @media(max-width:500px){.s4{height:500vh!important;min-height:500vh!important}.s4 .inner,.s4 .macbook-story{min-height:500vh!important}}
+
+/* Give the screen close-up a genuinely long, uninterrupted presentation beat. */
+.s4{height:900vh!important;min-height:900vh!important;overflow:visible!important;scroll-snap-align:start!important;scroll-snap-stop:normal!important}
+.s4 .inner,.s4 .macbook-story{height:auto!important;min-height:900vh!important;overflow:visible!important}
+.s4 .macbook-story>div:last-child{min-height:900vh!important}
+@media(max-width:900px){.s4{height:900vh!important;min-height:900vh!important}.s4 .inner,.s4 .macbook-story,.s4 .macbook-story>div:last-child{min-height:900vh!important}}
+@media(max-width:500px){.s4{height:900vh!important;min-height:900vh!important}.s4 .inner,.s4 .macbook-story,.s4 .macbook-story>div:last-child{min-height:900vh!important}}
