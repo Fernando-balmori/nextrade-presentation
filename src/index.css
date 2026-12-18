@@ -231,3 +231,19 @@
 .s4 .inner,.s4 .macbook-story,.s4 .macbook-story>div:last-child{height:100%!important;min-height:0!important;max-height:none!important;overflow:visible!important}
 @media(max-width:850px){.orbit-showcase{grid-template-columns:1fr;gap:12px}.orbit-copy{text-align:center}.orbit-copy .tag{justify-content:center}.orbit-copy>p{margin-left:auto;margin-right:auto}.orbit-legend{justify-content:center}.orbit-stage{width:min(86vw,440px)}}
 @media(max-width:520px){.orbit-stage{width:88vw}.orbit-copy h2{font-size:48px}.orbit-copy>p{font-size:13px}.orbit-outer{width:45px;height:45px}}
+
+/* Center the orbit scene and keep slide-to-slide scrolling natural. */
+.s4{height:100svh!important;min-height:680px!important;overflow:hidden!important;scroll-snap-align:start!important;scroll-snap-stop:normal!important}
+.s4 .inner{width:min(1160px,100%);height:100%;margin-inline:auto;display:flex;align-items:center;justify-content:center}
+.s4 .orbit-showcase{width:100%;max-width:1120px;margin-inline:auto;grid-template-columns:minmax(0,.95fr) minmax(420px,1.05fr);gap:clamp(24px,4vw,64px);align-items:center}
+.s4 .orbit-copy{max-width:500px;justify-self:center}
+.s4 .orbit-stage{width:min(100%,500px);justify-self:center}
+.s4 .inner{overflow:visible}
+@media(max-width:850px){
+ .s4{min-height:760px!important;height:auto!important;padding-top:100px;padding-bottom:75px}
+ .s4 .inner{height:auto;min-height:580px}
+ .s4 .orbit-showcase{grid-template-columns:1fr;gap:4px}
+ .s4 .orbit-copy{max-width:620px}
+ .s4 .orbit-stage{width:min(86vw,440px)}
+}
+@media(max-width:520px){.s4{min-height:820px!important}.s4 .orbit-stage{width:88vw}}
