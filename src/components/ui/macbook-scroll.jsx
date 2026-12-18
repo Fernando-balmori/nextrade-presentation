@@ -37,10 +37,10 @@ export function MacbookScroll({ src, showGradient = false, title, badge }) {
   const textOpacity = useTransform(scrollYProgress, [0, 0.13], [1, 0]);
   const baseOpacity = useTransform(scrollYProgress, [0.31, 0.39], [1, 0]);
   const baseScale = useTransform(scrollYProgress, [0.31, 0.39], [1, 0.86]);
-  const calloutOne = useTransform(scrollYProgress, [0.66, 0.72], [0, 1]);
-  const calloutTwo = useTransform(scrollYProgress, [0.76, 0.82], [0, 1]);
-  const calloutThree = useTransform(scrollYProgress, [0.84, 0.9], [0, 1]);
-  const calloutFour = useTransform(scrollYProgress, [0.92, 0.98], [0, 1]);
+  const calloutOne = useTransform(scrollYProgress, [0.32, 0.39], [0, 1]);
+  const calloutTwo = useTransform(scrollYProgress, [0.40, 0.47], [0, 1]);
+  const calloutThree = useTransform(scrollYProgress, [0.48, 0.55], [0, 1]);
+  const calloutFour = useTransform(scrollYProgress, [0.56, 0.63], [0, 1]);
 
   return (
     <div ref={ref} className="relative flex min-h-[900vh] shrink-0 flex-col items-center justify-start py-0 [perspective:800px]">
@@ -99,16 +99,16 @@ function Callout({ progress, number, className, line, dot, label, detail }) {
   return (
     <motion.div
       style={{ opacity: progress, scale: progress, y: 14, transformOrigin: "center" }}
-      className={"absolute z-40 w-[clamp(112px,19%,190px)] " + className}
+      className={"absolute z-40 w-[clamp(150px,25%,230px)] " + className}
     >
-      <div className="relative overflow-hidden rounded-xl border border-sky-200/35 bg-[#061329]/95 px-2.5 py-2.5 shadow-[0_12px_36px_#000c,0_0_28px_#48baff25] backdrop-blur-xl sm:rounded-2xl sm:px-3.5 sm:py-3">
+      <div className="relative overflow-hidden rounded-xl border border-sky-100/70 bg-[#071a33]/[.98] px-3 py-3 shadow-[0_14px_42px_#000e,0_0_34px_#48baff55] backdrop-blur-2xl sm:rounded-2xl sm:px-4 sm:py-3.5">
         <div className="absolute inset-y-0 left-0 w-[2px] bg-gradient-to-b from-[#b8f1ff] via-[#48baff] to-transparent" />
         <div className="flex items-center justify-between gap-2">
-          <span className="font-mono text-[8px] font-bold tracking-[.16em] text-[#8de1ff] sm:text-[10px]">{number} / NEXTRADE</span>
+          <span className="font-mono text-[9px] font-bold tracking-[.16em] text-[#a9eaff] sm:text-[11px]">{number} / NEXTRADE</span>
           <span className="h-1.5 w-1.5 rounded-full bg-[#8de1ff] shadow-[0_0_10px_2px_#48baffaa]" />
         </div>
-        <div className="mt-2 text-[8px] font-extrabold tracking-[.11em] text-white sm:text-[11px]">{label}</div>
-        <div className="mt-1 text-[7px] leading-[1.45] text-slate-300 sm:text-[9px]">{detail}</div>
+        <div className="mt-2 text-[10px] font-extrabold tracking-[.11em] text-white sm:text-[13px]">{label}</div>
+        <div className="mt-1 text-[9px] leading-[1.5] text-slate-200 sm:text-[11px]">{detail}</div>
       </div>
       <span className={"absolute " + line + " bg-gradient-to-b from-[#8de1ff] to-[#48baff55] shadow-[0_0_9px_#48baff]"} />
       <span className={"absolute " + dot + " h-2 w-2 rounded-full border border-white/90 bg-[#48baff] shadow-[0_0_14px_4px_#48baff99]"} />
