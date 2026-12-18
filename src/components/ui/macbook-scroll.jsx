@@ -39,7 +39,8 @@ export function MacbookScroll({ src, showGradient = false, title, badge }) {
   const baseScale = useTransform(scrollYProgress, [0.31, 0.39], [1, 0.86]);
   const calloutOne = useTransform(scrollYProgress, [0.66, 0.72], [0, 1]);
   const calloutTwo = useTransform(scrollYProgress, [0.76, 0.82], [0, 1]);
-  const calloutThree = useTransform(scrollYProgress, [0.86, 0.92], [0, 1]);
+  const calloutThree = useTransform(scrollYProgress, [0.84, 0.9], [0, 1]);
+  const calloutFour = useTransform(scrollYProgress, [0.92, 0.98], [0, 1]);
 
   return (
     <div ref={ref} className="relative flex min-h-[900vh] shrink-0 flex-col items-center justify-start py-0 [perspective:800px]">
@@ -51,7 +52,7 @@ export function MacbookScroll({ src, showGradient = false, title, badge }) {
       </motion.h2>
       <div className="sticky top-1/2 z-10 flex w-full -translate-y-1/2 flex-col items-center justify-center">
         <div className="relative flex w-full flex-col items-center">
-          <Lid src={src} scaleX={scaleX} scaleY={scaleY} rotate={rotate} translate={translate} lidOpacity={lidOpacity} callouts={[calloutOne, calloutTwo, calloutThree]} />
+          <Lid src={src} scaleX={scaleX} scaleY={scaleY} rotate={rotate} translate={translate} lidOpacity={lidOpacity} callouts={[calloutOne, calloutTwo, calloutThree, calloutFour]} />
           <motion.div style={{ opacity: baseOpacity, scale: baseScale }} className="relative -z-10 -mt-1 h-[17rem] w-[32rem] max-w-[94vw] overflow-hidden rounded-2xl bg-[#aeb9c7] shadow-[0_35px_90px_#0009]">
             <div className="relative h-10 w-full"><div className="absolute inset-x-0 mx-auto h-4 w-[80%] rounded-b bg-[#050505]" /></div>
             <div className="relative flex"><div className="mx-auto h-full w-[10%] overflow-hidden"><SpeakerGrid /></div><div className="mx-auto h-full w-[80%]"><Keypad /></div><div className="mx-auto h-full w-[10%] overflow-hidden"><SpeakerGrid /></div></div>
@@ -84,24 +85,33 @@ function Lid({ scaleX, scaleY, rotate, translate, lidOpacity, src, callouts }) {
         <div className="absolute inset-0 rounded-lg bg-[#272729]" />
         <img src={src} alt="NexTrade market dashboard displayed on a MacBook" className="absolute inset-0 h-full w-full rounded-lg object-cover object-left-top" />
         <div className="pointer-events-none absolute inset-0 z-30" aria-label="Screen feature annotations">
-          <Callout progress={callouts[0]} className="left-[5%] top-[13%]" line="h-10 w-px left-5 top-full" dot="left-[19px] top-[calc(100%+38px)]" label="MARKET OVERVIEW" detail="A quick read of the wider market." />
-          <Callout progress={callouts[1]} className="right-[4%] top-[42%] text-right" line="h-px w-14 right-full top-4" dot="right-[calc(100%+54px)] top-[13px]" label="ASSET SNAPSHOT" detail="Key information, together." />
-          <Callout progress={callouts[2]} className="left-[25%] bottom-[5%]" line="h-9 w-px left-5 bottom-full" dot="left-[19px] bottom-[calc(100%+34px)]" label="PRICE MOVEMENT" detail="Visualise changes over time." />
+          <Callout progress={callouts[0]} number="01" className="left-[3%] top-[8%]" line="h-9 w-px left-6 top-full" dot="left-[21px] top-[calc(100%+34px)]" label="MARKET OVERVIEW" detail="The wider market, at a glance." />
+          <Callout progress={callouts[1]} number="02" className="right-[3%] top-[36%] text-right" line="h-px w-12 right-full top-5" dot="right-[calc(100%+46px)] top-[17px]" label="ASSET SNAPSHOT" detail="Key details, brought together." />
+          <Callout progress={callouts[2]} number="03" className="left-[12%] bottom-[5%]" line="h-8 w-px left-6 bottom-full" dot="left-[21px] bottom-[calc(100%+30px)]" label="PRICE MOVEMENT" detail="Spot patterns over time." />
+          <Callout progress={callouts[3]} number="04" className="right-[3%] bottom-[7%] text-right" line="h-8 w-px right-6 bottom-full" dot="right-[21px] bottom-[calc(100%+30px)]" label="YOUR VIEW" detail="Explore at your own pace." />
         </div>
       </motion.div>
     </div>
   );
 }
 
-function Callout({ progress, className, line, dot, label, detail }) {
+function Callout({ progress, number, className, line, dot, label, detail }) {
   return (
-    <motion.div style={{ opacity: progress, scale: progress, y: 12 }} className={"absolute max-w-[150px] sm:max-w-[190px] " + className}>
-      <div className="relative rounded-md border border-sky-200/70 bg-[#061329]/95 px-2.5 py-2 shadow-[0_8px_35px_#000b,0_0_22px_#48baff30] backdrop-blur-md">
-        <div className="text-[7px] font-extrabold tracking-[.16em] text-[#8de1ff] sm:text-[10px]">{label}</div>
-        <div className="mt-1 text-[6px] leading-relaxed text-slate-100 sm:text-[9px]">{detail}</div>
+    <motion.div
+      style={{ opacity: progress, scale: progress, y: 14, transformOrigin: "center" }}
+      className={"absolute z-40 w-[clamp(112px,19%,190px)] " + className}
+    >
+      <div className="relative overflow-hidden rounded-xl border border-sky-200/35 bg-[#061329]/95 px-2.5 py-2.5 shadow-[0_12px_36px_#000c,0_0_28px_#48baff25] backdrop-blur-xl sm:rounded-2xl sm:px-3.5 sm:py-3">
+        <div className="absolute inset-y-0 left-0 w-[2px] bg-gradient-to-b from-[#b8f1ff] via-[#48baff] to-transparent" />
+        <div className="flex items-center justify-between gap-2">
+          <span className="font-mono text-[8px] font-bold tracking-[.16em] text-[#8de1ff] sm:text-[10px]">{number} / NEXTRADE</span>
+          <span className="h-1.5 w-1.5 rounded-full bg-[#8de1ff] shadow-[0_0_10px_2px_#48baffaa]" />
+        </div>
+        <div className="mt-2 text-[8px] font-extrabold tracking-[.11em] text-white sm:text-[11px]">{label}</div>
+        <div className="mt-1 text-[7px] leading-[1.45] text-slate-300 sm:text-[9px]">{detail}</div>
       </div>
-      <span className={"absolute " + line + " bg-sky-200/90 shadow-[0_0_8px_#48baff]"} />
-      <span className={"absolute " + dot + " h-2 w-2 rounded-full border border-white bg-[#48baff] shadow-[0_0_12px_3px_#48baff99]"} />
+      <span className={"absolute " + line + " bg-gradient-to-b from-[#8de1ff] to-[#48baff55] shadow-[0_0_9px_#48baff]"} />
+      <span className={"absolute " + dot + " h-2 w-2 rounded-full border border-white/90 bg-[#48baff] shadow-[0_0_14px_4px_#48baff99]"} />
     </motion.div>
   );
 }
