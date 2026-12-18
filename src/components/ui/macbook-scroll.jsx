@@ -133,8 +133,8 @@ function Keypad() {
 
 function KBtn({ className, children, backlit = true, style }) {
   return (
-    <div className={cn("rounded-[4px] p-[0.5px] [transform:translateZ(0)]", backlit && "bg-white/[0.2] shadow-md shadow-white/20")}>
-      <div className={cn("flex h-6 min-w-0 items-center justify-center rounded-[3.5px] bg-[#0A090D] px-1 text-[5px] text-neutral-200", className)} style={{ ...style, boxShadow: "0px -0.5px 2px 0 #0D0D0F inset, -0.5px 0px 2px 0 #0D0D0F inset" }}>
+    <div style={{ flex: style?.flex, minWidth: 0 }} className={cn("rounded-[4px] p-[0.5px] [transform:translateZ(0)]", backlit && "bg-white/[0.2] shadow-md shadow-white/20")}>
+      <div className={cn("flex h-6 min-w-0 items-center justify-center rounded-[3.5px] bg-[#0A090D] px-1 text-[5px] text-neutral-200", className)} style={{ height: style?.height, boxShadow: "0px -0.5px 2px 0 #0D0D0F inset, -0.5px 0px 2px 0 #0D0D0F inset" }}>
         <div className={cn("flex w-full flex-col items-center justify-center", backlit && "text-white")}>{children}</div>
       </div>
     </div>
