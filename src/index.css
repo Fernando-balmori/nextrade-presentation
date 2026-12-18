@@ -269,3 +269,7 @@
 /* Clear the retired MacBook scene's old 900vh minimum and allow slide 05 to end normally. */
 .s4 .inner{min-height:0!important;height:100%!important}
 @media(max-width:850px){.s4 .inner{height:auto!important;min-height:0!important}}
+
+/* Remove the old long-scroll MacBook sizing from the orbit slide. */
+.s4 .inner{height:100%!important;min-height:0!important}
+@media(max-width:850px){.s4 .inner{height:auto!important;min-height:0!important}}
