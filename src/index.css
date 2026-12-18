@@ -187,11 +187,6 @@
  .aceternity-keys span{height:6px!important;font-size:3px!important}
 }
 
-/* Terminal transition: a clean, solid blank stage with only the loader visible */
-.nex-terminal-overlay{position:fixed!important;inset:0!important;z-index:9999!important;width:100vw!important;height:100dvh!important;left:0!important;top:0!important;transform:none!important;display:flex!important;align-items:center!important;justify-content:center!important;pointer-events:none!important;background:#05080d!important;background-image:none!important;backdrop-filter:none!important}
-.nex-terminal-loader{flex:0 0 auto;margin:0!important;background:linear-gradient(145deg,#1b2025,#11161b)!important;border-color:#34404a!important;box-shadow:0 14px 45px #0008,0 0 16px #48baff12!important}
-
-
 /* Aceternity MacBook Scroll — dedicated long-form scroll scene */
 .s4{height:220vh!important;min-height:220vh!important;overflow:visible!important;scroll-snap-align:start}
 .s4 .inner{position:relative!important;top:auto!important;height:auto!important;min-height:220vh!important;display:block!important;overflow:visible!important;transform:none!important;filter:none!important;backface-visibility:visible}
