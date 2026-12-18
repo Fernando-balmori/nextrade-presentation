@@ -196,3 +196,13 @@
 .s4 .macbook-story>div:last-child{min-height:900vh!important}
 @media(max-width:900px){.s4{height:900vh!important;min-height:900vh!important}.s4 .inner,.s4 .macbook-story,.s4 .macbook-story>div:last-child{min-height:900vh!important}}
 @media(max-width:500px){.s4{height:900vh!important;min-height:900vh!important}.s4 .inner,.s4 .macbook-story,.s4 .macbook-story>div:last-child{min-height:900vh!important}}
+
+
+/* FIX: the MacBook scroll target must define the slide's full height.
+   Let the section grow around it so sticky content cannot leak onto slide 06. */
+.s4{height:auto!important;min-height:900vh!important;overflow:visible!important;scroll-snap-align:start!important;scroll-snap-stop:normal!important}
+.s4 .inner{position:relative!important;top:auto!important;height:auto!important;min-height:0!important;display:block!important;overflow:visible!important}
+.s4 .macbook-story{width:100%;height:auto!important;min-height:0!important;overflow:visible!important}
+.s4 .macbook-story>div:last-child{width:100%;height:auto!important;min-height:900vh!important;overflow:visible!important}
+@media(max-width:900px){.s4{height:auto!important;min-height:900vh!important}.s4 .inner,.s4 .macbook-story{height:auto!important;min-height:0!important}.s4 .macbook-story>div:last-child{min-height:900vh!important}}
+@media(max-width:500px){.s4{height:auto!important;min-height:900vh!important}.s4 .inner,.s4 .macbook-story{height:auto!important;min-height:0!important}.s4 .macbook-story>div:last-child{min-height:900vh!important}}
