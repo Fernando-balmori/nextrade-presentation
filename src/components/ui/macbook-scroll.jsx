@@ -33,6 +33,8 @@ export function MacbookScroll({ src, showGradient = false, title, badge }) {
   const rotate = useTransform(scrollYProgress, [0.1, 0.12, 0.3], [-28, -28, 0]);
   const textTransform = useTransform(scrollYProgress, [0, 0.3], [0, 100]);
   const textOpacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
+  const extendedOpacity = useTransform(scrollYProgress, [0.27, 0.38], [0, 1]);
+  const extendedY = useTransform(scrollYProgress, [0.27, 0.38], [22, 0]);
 
   return (
     <div ref={ref} className="flex min-h-[200vh] shrink-0 transform flex-col items-center justify-start py-20 [perspective:800px] sm:scale-90 md:scale-100 md:py-28">
@@ -43,6 +45,11 @@ export function MacbookScroll({ src, showGradient = false, title, badge }) {
         {title || <>Meet your markets.<br />All in one view.</>}
       </motion.h2>
       <Lid src={src} scaleX={scaleX} scaleY={scaleY} rotate={rotate} translate={translate} />
+      <motion.div style={{ opacity: extendedOpacity, y: extendedY }} className="mt-8 flex flex-wrap items-center justify-center gap-3 px-4 text-[9px] font-semibold tracking-[.18em] text-sky-200 md:gap-5" aria-label="NexTrade dashboard features">
+        <span className="rounded-full border border-sky-300/30 bg-sky-400/10 px-4 py-2">01 / MARKET OVERVIEW</span>
+        <span className="rounded-full border border-sky-300/30 bg-sky-400/10 px-4 py-2">02 / ASSET SNAPSHOT</span>
+        <span className="rounded-full border border-sky-300/30 bg-sky-400/10 px-4 py-2">03 / PRICE MOVEMENT</span>
+      </motion.div>
       <div className="relative -z-10 h-[22rem] w-[32rem] max-w-[94vw] overflow-hidden rounded-2xl bg-[#aeb9c7] shadow-[0_35px_90px_#0009]">
         <div className="relative h-10 w-full">
           <div className="absolute inset-x-0 mx-auto h-4 w-[80%] rounded-b bg-[#050505]" />
@@ -88,33 +95,46 @@ function Trackpad() {
 }
 
 function Keypad() {
-  const keys = [
-    ["esc","F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","●"],
-    ["~","1","2","3","4","5","6","7","8","9","0","-","+","delete"],
-    ["tab","Q","W","E","R","T","Y","U","I","O","P","[","]","↵"],
-    ["caps","A","S","D","F","G","H","J","K","L",";", "'", "return"],
-    ["shift","Z","X","C","V","B","N","M",",",".","/","shift"],
+  const rows = [
+    { keys: ["esc","F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","●"], kind:"function" },
+    { keys: ["~","1","2","3","4","5","6","7","8","9","0","-","=","delete"] },
+    { keys: ["tab","Q","W","E","R","T","Y","U","I","O","P","[","]","\\"] },
+    { keys: ["caps","A","S","D","F","G","H","J","K","L",";","'","return"] },
+    { keys: ["shift","Z","X","C","V","B","N","M",",",".","/","shift"] },
   ];
+  const width = key => ({delete:1.75,tab:1.45,caps:1.8,return:1.9,shift:2.1}[key] || 1);
   return (
-    <div className="mx-1 rounded-md bg-[#050505] p-1 [transform:translateZ(0)]">
-      {keys.map((row, ri) => <div key={ri} className="mb-[3px] flex w-full gap-[2px]">
-        {row.map((key, ki) => <KBtn key={ki} className={(key === "space" ? "flex-[4]" : ["shift","delete","return","↵","caps","tab"].includes(key) ? "flex-[1.6]" : "flex-1")}>{key}</KBtn>)}
-      </div>)}
-      <div className="flex w-full gap-[2px]">
-        <KBtn className="flex-1">fn</KBtn><KBtn className="flex-1"><IconWorld size={8}/></KBtn>
-        <KBtn className="flex-1">control</KBtn><KBtn className="flex-1"><IconCommand size={8}/></KBtn>
-        <KBtn className="flex-[5]"> </KBtn><KBtn className="flex-1"><IconCommand size={8}/></KBtn>
-        <KBtn className="flex-1">option</KBtn>
-        <div className="flex flex-col justify-end"><KBtn><IconCaretUpFilled size={8}/></KBtn><div className="flex"><KBtn><IconCaretLeftFilled size={8}/></KBtn><KBtn><IconCaretDownFilled size={8}/></KBtn><KBtn><IconCaretRightFilled size={8}/></KBtn></div></div>
+    <div className="mx-1 rounded-md border border-white/10 bg-[#111923] p-1.5 shadow-[inset_0_2px_5px_#000]">
+      {rows.map((row, ri) => (
+        <div key={ri} className={cn("mb-[3px] flex w-full items-stretch gap-[3px]", row.kind === "function" && "mb-[5px]")}>
+          {row.keys.map((key, ki) => (
+            <KBtn key={ki} className="min-w-0" style={{ flex: width(key), height: row.kind === "function" ? 16 : 21 }}>
+              {key}
+            </KBtn>
+          ))}
+        </div>
+      ))}
+      <div className="flex w-full items-stretch gap-[3px]">
+        <KBtn className="min-w-0" style={{flex:1}}>fn</KBtn>
+        <KBtn className="min-w-0" style={{flex:1}}>⌃</KBtn>
+        <KBtn className="min-w-0" style={{flex:1}}>⌥</KBtn>
+        <KBtn className="min-w-0" style={{flex:1}}>⌘</KBtn>
+        <KBtn className="min-w-0" style={{flex:5}}> </KBtn>
+        <KBtn className="min-w-0" style={{flex:1}}>⌘</KBtn>
+        <KBtn className="min-w-0" style={{flex:1}}>⌥</KBtn>
+        <div className="flex flex-col gap-[2px]">
+          <KBtn className="min-w-[18px]">↑</KBtn>
+          <div className="flex gap-[2px]"><KBtn className="min-w-[18px]">←</KBtn><KBtn className="min-w-[18px]">↓</KBtn><KBtn className="min-w-[18px]">→</KBtn></div>
+        </div>
       </div>
     </div>
   );
 }
 
-function KBtn({ className, children, backlit = true }) {
+function KBtn({ className, children, backlit = true, style }) {
   return (
     <div className={cn("rounded-[4px] p-[0.5px] [transform:translateZ(0)]", backlit && "bg-white/[0.2] shadow-md shadow-white/20")}>
-      <div className={cn("flex h-6 min-w-0 items-center justify-center rounded-[3.5px] bg-[#0A090D] px-1 text-[5px] text-neutral-200", className)} style={{ boxShadow: "0px -0.5px 2px 0 #0D0D0F inset, -0.5px 0px 2px 0 #0D0D0F inset" }}>
+      <div className={cn("flex h-6 min-w-0 items-center justify-center rounded-[3.5px] bg-[#0A090D] px-1 text-[5px] text-neutral-200", className)} style={{ ...style, boxShadow: "0px -0.5px 2px 0 #0D0D0F inset, -0.5px 0px 2px 0 #0D0D0F inset" }}>
         <div className={cn("flex w-full flex-col items-center justify-center", backlit && "text-white")}>{children}</div>
       </div>
     </div>
