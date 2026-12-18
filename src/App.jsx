@@ -46,7 +46,6 @@ export default function App(){const[active,setActive]=useState(0),[motionOn,setM
  const onScrollEnd=()=>{navigationLock.current=false;clearTimeout(navigationTimer.current)};
  addEventListener("scroll",onScroll,{passive:true});
  addEventListener("scrollend",onScrollEnd);
- addEventListener("wheel",holdMacbookSlide,{passive:false});
  addEventListener("keydown",key);
  updateActive();
  return()=>{removeEventListener("scroll",onScroll);removeEventListener("scrollend",onScrollEnd);removeEventListener("keydown",key);clearTimeout(navigationTimer.current);navigationLock.current=false};
