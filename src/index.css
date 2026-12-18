@@ -322,3 +322,79 @@ blockquote em{color:var(--blue);font-style:normal}
 .young-audience-grid .interactive-card{min-height:185px;padding:24px 23px;border:1px solid rgba(126,190,255,.16);background:linear-gradient(145deg,rgba(23,54,88,.42),rgba(7,18,34,.5));border-radius:14px;transition:.3s}
 .young-audience-grid .interactive-card:hover{border-color:rgba(99,196,255,.55);transform:translateY(-5px)}
 @media(max-width:560px){.founder-pair .interactive-card,.young-audience-grid .interactive-card{padding:17px;min-height:0}.problem-slide .interactive-card.asset{padding:15px}}
+
+/* Cinematic motion pass — layered reveals, light sweeps and depth */
+.slide{isolation:isolate;overflow:hidden}
+.slide:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.42;background:radial-gradient(420px circle at var(--pointer-x,50%) var(--pointer-y,45%),rgba(91,190,255,.105),transparent 68%);transition:opacity .45s ease}
+.slide:after{content:"";position:absolute;left:0;right:0;top:0;height:1px;z-index:1;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(130,210,255,.65),transparent);transform:scaleX(0);transform-origin:left}
+.slide.seen:after{animation:chapterSweep 1.15s cubic-bezier(.16,1,.3,1) .12s forwards}
+.inner{position:relative;z-index:2;transform-style:preserve-3d}
+.slide footer{z-index:3;transition:letter-spacing .5s ease,color .5s ease}
+.slide.seen footer{letter-spacing:.13em;color:#9ebbd7}
+.slide h1,.slide h2{transform-origin:left center}
+.slide.seen h1,.slide.seen h2{animation:headlineLift 1.05s cubic-bezier(.16,1,.3,1) both}
+.slide.seen .tag{animation:tagArrive .8s cubic-bezier(.16,1,.3,1) both}
+.slide.seen .tag i{animation:tagLine .9s cubic-bezier(.16,1,.3,1) both}
+.slide.seen .hero p,.slide.seen .two>div>p,.slide.seen .wide>p,.slide.seen .audience-intro>p{animation:copyArrive .9s .18s cubic-bezier(.16,1,.3,1) both}
+.slide.seen .feature,.slide.seen .asset,.slide.seen .audience article,.slide.seen .interactive-card{animation:cardArrive .85s cubic-bezier(.16,1,.3,1) both}
+.slide.seen .feature:nth-child(2),.slide.seen .asset:nth-child(2),.slide.seen .interactive-card:nth-child(2){animation-delay:.11s}
+.slide.seen .feature:nth-child(3),.slide.seen .asset:nth-child(3),.slide.seen .interactive-card:nth-child(3){animation-delay:.22s}
+.slide.seen .feature:nth-child(4),.slide.seen .asset:nth-child(4){animation-delay:.3s}
+.hero-art{animation:artFloat 7s ease-in-out infinite}
+.hero-art canvas{filter:drop-shadow(0 18px 40px rgba(27,139,220,.16))}
+.interactive-card:before,.feature:before{content:"";position:absolute;inset:-1px;pointer-events:none;border-radius:inherit;background:linear-gradient(112deg,transparent 15%,rgba(180,230,255,.13) 48%,transparent 72%);transform:translateX(-130%);transition:transform .85s cubic-bezier(.16,1,.3,1)}
+.interactive-card:hover:before,.feature:hover:before{transform:translateX(130%)}
+.interactive-card:after{content:"";position:absolute;left:0;top:12%;bottom:12%;width:2px;background:linear-gradient(transparent,#72d0ff,transparent);transform:scaleY(0);transition:transform .4s ease}
+.interactive-card:hover:after,.interactive-card.is-open:after{transform:scaleY(1)}
+.feature{overflow:hidden}
+.feature>div{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.feature:hover>div{transform:translateY(-4px) rotate(-7deg);box-shadow:0 0 28px rgba(72,186,255,.16)}
+.network:before{animation:spin 34s linear infinite,networkBreath 8s ease-in-out infinite}
+.network:after{animation:spin 24s linear infinite reverse,networkBreath 7s ease-in-out infinite reverse}
+.node{transition:transform .45s ease,background .45s}
+.node:hover{transform:translateY(-5px) scale(1.08);background:#12345a}
+.dash{transform-origin:center;transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .7s}
+.dash:hover{transform:perspective(1200px) rotateY(0) rotateX(0) translateY(-4px);box-shadow:0 45px 110px #0009,0 0 35px #48baff16}
+.chartline{stroke-dasharray:420;stroke-dashoffset:420}
+.slide.seen .chartline{animation:chartDraw 2s .35s cubic-bezier(.3,.7,.2,1) forwards}
+.chart polygon{opacity:0}
+.slide.seen .chart polygon{animation:chartFill 1.2s 1s ease forwards}
+.rings i{animation:orbitPulse 6s ease-in-out infinite}
+.rings i:nth-child(2){animation-delay:1.2s}.rings i:nth-child(3){animation-delay:2.4s}
+.orbit-stage:after{content:"";position:absolute;inset:4%;border:1px dashed rgba(125,205,255,.14);border-radius:50%;animation:spin 75s linear infinite reverse;pointer-events:none}
+.orbit-center{animation:centerPulse 5.5s ease-in-out infinite}
+.orbit-icon{transition:box-shadow .4s,filter .4s}
+.orbit-icon:hover{filter:brightness(1.35);box-shadow:0 0 34px #48baff66}
+.orbit-copy .orbit-legend span{transition:transform .35s,color .35s}
+.orbit-copy .orbit-legend span:hover{transform:translateY(-3px);color:#e4f7ff}
+.manifesto-word{animation:manifestoDrift 8s ease-in-out infinite}
+.stamp{position:relative;overflow:hidden}
+.stamp:after{content:"";position:absolute;top:-30%;bottom:-30%;left:-35%;width:25%;transform:rotate(18deg);background:linear-gradient(90deg,transparent,#8ddcff2c,transparent);animation:stampShine 5s ease-in-out infinite}
+details[open] summary{color:#bcecff}
+details[open]>p{animation:copyArrive .5s cubic-bezier(.16,1,.3,1) both}
+.closing h2{animation:closingReveal 1.25s cubic-bezier(.16,1,.3,1) both}
+.closing .tag,.closing>p,.closing>a,.closing>small{animation:copyArrive .9s .25s cubic-bezier(.16,1,.3,1) both}
+.closing a{position:relative;overflow:hidden}
+.closing a:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,#fff8 50%,transparent 75%);transform:translateX(-120%);animation:buttonShimmer 4.5s 1s ease-in-out infinite}
+@keyframes chapterSweep{to{transform:scaleX(1)}}
+@keyframes headlineLift{from{opacity:0;transform:translateY(38px) skewY(2deg);filter:blur(8px)}to{opacity:1;transform:translateY(0) skewY(0);filter:blur(0)}}
+@keyframes tagArrive{from{opacity:0;transform:translateY(12px);letter-spacing:.28em}to{opacity:1;transform:translateY(0);letter-spacing:inherit}}
+@keyframes copyArrive{from{opacity:0;transform:translateY(16px);filter:blur(4px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes cardArrive{from{opacity:0;transform:translateY(28px) scale(.975);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes artFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes networkBreath{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes chartDraw{to{stroke-dashoffset:0}}
+@keyframes chartFill{to{opacity:1}}
+@keyframes orbitPulse{0%,100%{transform:scale(1);opacity:.38}50%{transform:scale(1.08);opacity:.78}}
+@keyframes centerPulse{0%,100%{box-shadow:0 0 55px #168de044,inset 0 0 25px #5dbdff18}50%{box-shadow:0 0 85px #168de077,inset 0 0 35px #5dbdff28}}
+@keyframes manifestoDrift{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes stampShine{0%,65%,100%{transform:translateX(0) rotate(18deg)}82%{transform:translateX(650%) rotate(18deg)}}
+@keyframes closingReveal{from{opacity:0;transform:translateY(35px) scale(.96);filter:blur(12px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes buttonShimmer{0%,65%,100%{transform:translateX(-120%)}82%{transform:translateX(120%)}}
+@media(hover:none){.slide:before{display:none}.interactive-card:before,.feature:before{display:none}}
+@media(prefers-reduced-motion:reduce){
+ .slide:before,.slide:after{display:none!important}
+ .hero-art,.manifesto-word,.orbit-center,.stamp:after,.closing h2,.closing a:after{animation:none!important}
+ .slide.seen h1,.slide.seen h2,.slide.seen .tag,.slide.seen .hero p,.slide.seen .two>div>p,.slide.seen .wide>p,.slide.seen .audience-intro>p,.slide.seen .feature,.slide.seen .asset,.slide.seen .audience article,.slide.seen .interactive-card{animation:none!important;filter:none!important}
+ .chartline{stroke-dashoffset:0!important}
+}
